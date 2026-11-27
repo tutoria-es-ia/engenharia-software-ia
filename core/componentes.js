@@ -1,0 +1,58 @@
+/* =====================================================================
+   CAMADA DE FUNCIONALIDADES — componentes de slide
+   Funções que devolvem HTML pronto, para o conteúdo não repetir markup.
+   No conteudo.js de cada aula: const C = Componentes;
+   ===================================================================== */
+(function () {
+  const C = {};
+
+  /* Cadeia de etiquetas ligadas por setas.
+     itens: [["Entradas", "in"], ["Regras", "rule"], ["Saídas", "out"]]
+     tipos: in, rule, out, resp */
+  C.cadeia = (itens) =>
+    `<div class="cadeia" aria-hidden="true">${itens.map(([t, tipo], i) =>
+      `${i ? '<span class="arrow-r"></span>' : ""}<span class="k ${tipo || "rule"}">${t}</span>`).join("")}</div>`;
+
+  /* Fluxo de peças: cada uma com responsabilidade, entrada e saída.
+     pecas: [{ id, nome, faz, entra, sai }] */
+  C.fluxo = (pecas) =>
+    `<div class="flow">${pecas.map((p, i) => `${i ? '<div class="arrow-r" aria-hidden="true"></div>' : ""}
+      <div class="piece" data-piece="${p.id}">
+        <div class="piece-name">${p.nome}</div>
+        <div class="piece-does">${p.faz}</div>
+        <div class="piece-io"><span class="lbl">entra</span><span class="k in sm">${p.entra}</span><span class="lbl">sai</span><span class="k out sm">${p.sai}</span></div>
+      </div>`).join("")}</div>`;
+
+  /* Matriz colunas × linhas (ex.: peças do fluxo × camadas).
+     cfg: { colunas: [{id, nome}], linhas: [{id, nome, cor}], celulas: { linha: { coluna: "texto" } }, vazio: "texto" }
+     opcoes.passos: revela uma linha por vez (data-step).
+     Cada célula recebe data-cell="linha-coluna", usado por C.mudancas. */
+  C.matriz = (cfg, opcoes = {}) => {
+    const cols = cfg.colunas.length;
+    const head = `<div></div>` + cfg.colunas.map(c => `<div class="mx-head" data-col="${c.id}">${c.nome}</div>`).join("");
+    const rows = cfg.linhas.map((l, r) => {
+      const st = opcoes.passos ? ` data-step="${r + 1}"` : "";
+      return `<div class="mx-label L-${l.cor || r + 1}"${st}>${l.nome}</div>` + cfg.colunas.map(c => {
+        const t = (cfg.celulas[l.id] || {})[c.id];
+        return `<div class="mx-cell${t ? "" : " empty"}" data-cell="${l.id}-${c.id}" data-col="${c.id}"${st}>${t || cfg.vazio || "—"}</div>`;
+      }).join("");
+    }).join("");
+    return `<div class="mx" style="grid-template-columns:130px repeat(${cols}, 1fr)">${head}${rows}</div>`;
+  };
+
+  /* Botões de "e se mudar?" que destacam células da matriz.
+     lista: [{ t, hit: [células], novo: [células], gone: [colunas], txt }]
+     O slide precisa ter mudancas: lista (o motor lê de lá). */
+  C.mudancas = (lista, dica = "Escolha uma mudança.") =>
+    `<div class="rules" role="group" aria-label="Mudanças">
+      ${lista.map((m, i) => `<button type="button" data-mud="${i}" aria-pressed="false">${m.t}</button>`).join("")}
+    </div>
+    <p class="verdict empty" id="verdict" aria-live="polite">${dica}</p>`;
+
+  window.Componentes = C;
+
+  /* Registro da aula: o conteudo.js chama Aula.definir({...}) */
+  window.Aula = {
+    definir(dados) { window.AULA = dados; }
+  };
+})();

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aulas</title>
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="core/inicio.css">
+<script src="theme/theme.js"></script>
+<script src="aulas/catalogo.js"></script>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+(function () {
+  const T = window.TEMA || {}, L = window.CATALOGO || [];
+  document.title = T.curso || "Aulas";
+  if (T.logo) {
+    const ic = document.createElement("link");
+    ic.rel = "icon"; ic.href = "data:image/svg+xml," + encodeURIComponent(T.logo);
+    document.head.appendChild(ic);
+  }
+  const aulas = L.map(a => {
+    const n = String(a.numero).padStart(2, "0");
+    const off = a.status === "em breve";
+    const st = `<span class="st ${a.status === "pronta" ? "pronta" : a.status === "rascunho" ? "rascunho" : ""}">${a.status || ""}</span>`;
+    const inner = `<span class="n">${n}</span><div><h2>${a.titulo}</h2>${a.resumo ? `<p>${a.resumo}</p>` : ""}</div>${st}`;
+    return off ? `<div class="aula off">${inner}</div>` : `<a class="aula" href="aulas/${a.pasta}/index.html">${inner}</a>`;
+  }).join("");
+  document.getElementById("app").innerHTML = `
+    <header class="head">
+      ${T.logo ? `<span class="logo">${T.logo}</span>` : ""}
+      <div><h1>${T.curso || "Aulas"}</h1>${T.organizacao ? `<p>${T.organizacao}</p>` : ""}</div>
+    </header>
+    <section class="list" aria-label="Aulas">${aulas}</section>
+    <p class="foot">Na aula: <kbd>→</kbd> avança, <kbd>N</kbd> roteiro, <kbd>M</kbd> mapa, <kbd>P</kbd> apresentar, <kbd>T</kbd> cronômetro.</p>`;
+})();
+</script>
+</body>
+</html>

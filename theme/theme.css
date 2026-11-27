@@ -1,0 +1,78 @@
+/* =====================================================================
+   CAMADA DE IDENTIDADE — cores e tipografia
+   Trocar algo aqui muda todas as aulas e a página inicial.
+   Nome do curso e logo ficam em theme.js.
+
+   Cada cor tem versão clara e escura. Se mudar a clara, revise a escura
+   nos dois blocos de baixo (preferência do sistema e data-theme="dark").
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* Tipografia */
+  --font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mark: "Barlow", "Public Sans", system-ui, sans-serif; /* marcadores, números de bloco */
+
+  /* Superfícies e texto */
+  --bg: #F4F6F8;
+  --surface: #FFFFFF;
+  --surface-2: #F9FAFB;
+  --text: #212B36;
+  --text-2: #637381;
+  --text-3: #919EAB;
+  --line: rgba(145,158,171,0.28);
+  --shadow: 0 12px 24px -4px rgba(145,158,171,0.16), 0 0 2px 0 rgba(145,158,171,0.24);
+
+  /* Marca */
+  --primary: #5852F2;
+  --primary-strong: #2D29AE;
+  --primary-soft: #DEDCFE;
+  --on-primary: #FFFFFF;
+
+  /* Gramática do modelo mental (entradas, regras, saídas, responsabilidades) */
+  --in: #006C9C;       --in-soft: #CAFDF5;
+  --rule: #2D29AE;     --rule-soft: #DEDCFE;
+  --out: #007867;      --out-soft: #C8FAD6;
+  --resp: #7A4100;     --resp-soft: #FFF5CC;  --resp-line: #FFAB00; --resp-solid: #FFF5CC;
+
+  /* Destaque de impacto (o que muda, o que quebra) */
+  --hit: #FF5630;      --hit-soft: #FFE9D5;
+
+  /* Camadas (tela, regras, dados... ou o que a aula definir) */
+  --layer-1: #9C97FB;
+  --layer-2: #5852F2;
+  --layer-3: #110F74;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11161D; --surface: #1C232C; --surface-2: #232B35;
+    --text: #F4F6F8; --text-2: #A3AFBB; --text-3: #7A8794;
+    --line: rgba(145,158,171,0.22);
+    --shadow: 0 0 0 1px rgba(145,158,171,0.16);
+    --primary: #9C97FB; --primary-strong: #C2BFFD; --primary-soft: rgba(88,82,242,0.26); --on-primary: #110F74;
+    --in: #61F3F3; --in-soft: rgba(0,184,217,0.18);
+    --rule: #C2BFFD; --rule-soft: rgba(88,82,242,0.24);
+    --out: #5BE49B; --out-soft: rgba(0,167,111,0.20);
+    --resp: #FFD666; --resp-soft: rgba(255,171,0,0.16); --resp-line: #FFD666; --resp-solid: #3B3122;
+    --hit: #FFAC82; --hit-soft: rgba(255,86,48,0.20);
+    --layer-1: #DEDCFE; --layer-2: #9C97FB; --layer-3: #5852F2;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11161D; --surface: #1C232C; --surface-2: #232B35;
+  --text: #F4F6F8; --text-2: #A3AFBB; --text-3: #7A8794;
+  --line: rgba(145,158,171,0.22);
+  --shadow: 0 0 0 1px rgba(145,158,171,0.16);
+  --primary: #9C97FB; --primary-strong: #C2BFFD; --primary-soft: rgba(88,82,242,0.26); --on-primary: #110F74;
+  --in: #61F3F3; --in-soft: rgba(0,184,217,0.18);
+  --rule: #C2BFFD; --rule-soft: rgba(88,82,242,0.24);
+  --out: #5BE49B; --out-soft: rgba(0,167,111,0.20);
+  --resp: #FFD666; --resp-soft: rgba(255,171,0,0.16); --resp-line: #FFD666; --resp-solid: #3B3122;
+  --hit: #FFAC82; --hit-soft: rgba(255,86,48,0.20);
+  --layer-1: #DEDCFE; --layer-2: #9C97FB; --layer-3: #5852F2;
+}

@@ -1,0 +1,27 @@
+/* =====================================================================
+   CAMADA DE FUNCIONALIDADES — página inicial (lista de aulas)
+   ===================================================================== */
+:root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 56px 24px 72px; }
+.head { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+.head .logo { width: 48px; height: 48px; flex: none; display: flex; }
+.head .logo svg { width: 100%; height: 100%; }
+.head h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.head p { margin: 4px 0 0; color: var(--text-2); font: 600 15px var(--font-mark); }
+.list { display: flex; flex-direction: column; gap: 12px; }
+.aula { display: grid; grid-template-columns: 64px 1fr auto; gap: 20px; align-items: center; padding: 20px 22px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); text-decoration: none; }
+a.aula:hover { outline: 2px solid var(--primary); }
+.aula .n { font: 700 34px var(--font-mark); color: var(--primary); font-variant-numeric: tabular-nums; }
+.aula h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; }
+.aula p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.5; }
+.st { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--line); }
+.st.pronta { background: var(--out-soft); color: var(--out); border-color: transparent; }
+.st.rascunho { background: var(--resp-soft); color: var(--resp); border-color: transparent; }
+.aula.off { opacity: .55; }
+.foot { margin-top: 40px; color: var(--text-3); font-size: 13px; line-height: 1.6; }
+.foot kbd { font: 600 11px var(--font); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--text-2); }
+@media (max-width: 560px) { .aula { grid-template-columns: 44px 1fr; } .aula .st { grid-column: 2; justify-self: start; } .aula .n { font-size: 26px; } }
