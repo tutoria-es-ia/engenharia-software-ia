@@ -19,13 +19,13 @@ O repositório segue a mesma ideia que a Aula 01 ensina: cada camada tem uma res
 
 - `theme/`: **identidade.** Cores, fontes (`theme.css`), nome do curso, organização e logo (`theme.js`). Trocar aqui muda todas as aulas.
 - `core/`: **funcionalidades.** Motor (`engine.js`), layout (`engine.css`), biblioteca visual dos slides (`slides.css`), componentes (`componentes.js`), página inicial (`inicio.css`). Nada aqui pode ser específico de uma aula.
-- `aulas/NN-nome/`: **conteúdo.** Só `conteudo.js` muda entre aulas; o `index.html` é uma casca idêntica. `aulas/catalogo.js` lista as aulas da página inicial. `aulas/00-modelo/` é o ponto de partida de uma aula nova.
+- `aulas/NN-nome/`: **conteúdo.** Só `conteudo.js` muda entre aulas; o `index.html` é uma casca idêntica. `aulas/catalogo.js` lista as aulas da página inicial. `aulas/modelo/` é o ponto de partida de uma aula nova.
 
 Regras que decorrem disso:
 - Nunca escreva cor em hex fora de `theme/` (exceto dentro do SVG do logo). Use as variáveis (`--primary`, `--in`, `--rule`, `--out`, `--resp`, `--hit`, `--layer-1..3` etc.).
 - Um visual que várias aulas vão usar vira componente em `core/`. Um visual de uma aula só vai em `aulas/NN-nome/estilos.css`.
 - O conteúdo não implementa comportamento. Se uma aula precisa de interação nova, generalize no motor ou em `componentes.js` e documente no README.
-- Mudou algo no `core/`, confira se a Aula 01 e o `00-modelo` continuam funcionando.
+- Mudou algo no `core/`, confira se as aulas existentes e o `modelo` continuam funcionando.
 
 ## Convenções de conteúdo
 
@@ -47,6 +47,12 @@ node ferramentas/empacotar.js --todas   # gera dist/, que não vai para o Git
 
 Confira visualmente, em claro e escuro, se nenhum slide estoura a área de 720 px com todos os passos revelados. O hash `#slide-N` abre direto no slide N. No console, `Apresentacao.state` e `Apresentacao.render(i)` ajudam a navegar.
 
+## Estado da Aula 00 (Boas-vindas)
+
+Aula curta (15 slides, cerca de 24 min) baseada no texto do autor "Tutoria para a galera nova: Engenharia de Software com IA" (PDF na pasta do Drive). Blocos: Abertura, Por que engenharia, O que me move, Como vamos aprender, O que espero, Fechamento. Tom leve e bem-humorado, com as piadas do autor (Armagedom, Craudinho, calculadora cor neon, O Senhor dos Anéis). Os seis motivos sérios apontam para a semana em que cada um é estudado. Usa `estilos.css` próprio e o componente `C.trilha` para as oito semanas.
+
+Sobreposição com a Aula 01: as quatro perguntas de "funcionar não é suficiente" aparecem nas duas. Se a Aula 00 for dada antes, a abertura da Aula 01 pode ser encurtada.
+
 ## Estado da Aula 01 (Aprender a abstrair)
 
 Blocos: Abertura, O que é abstrair, O modelo mental, Ao vivo (rachar a conta do bar), Camadas, E a IA nisso?, Fechamento. São 26 slides, com cerca de 74 min.
@@ -64,5 +70,5 @@ Em aberto:
 ## Fluxo de trabalho
 
 - Commits pequenos, mensagem em português, descrevendo a mudança ("Aula 02: slides do bloco de requisitos").
-- Aula nova: copie `aulas/00-modelo`, edite `conteudo.js`, adicione em `aulas/catalogo.js`, verifique e faça commit.
+- Aula nova: copie `aulas/modelo`, edite `conteudo.js`, adicione em `aulas/catalogo.js`, verifique e faça commit.
 - Publicação: GitHub Pages a partir da branch `main`, pasta raiz.

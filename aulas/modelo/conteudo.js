@@ -1,6 +1,6 @@
 /* =====================================================================
    CAMADA DE CONTEÚDO — modelo de aula
-   Copie a pasta 00-modelo para aulas/NN-nome-da-aula, troque o conteúdo
+   Copie a pasta modelo para aulas/NN-nome-da-aula, troque o conteúdo
    abaixo e adicione a aula em aulas/catalogo.js.
 
    Cada slide tem:

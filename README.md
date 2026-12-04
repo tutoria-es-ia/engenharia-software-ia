@@ -18,7 +18,8 @@ O repositório segue a mesma ideia que a Aula 01 ensina: cada camada tem uma res
 │   └── inicio.css         página inicial
 ├── aulas/                 CONTEÚDO: a única parte que muda entre aulas
 │   ├── catalogo.js        lista de aulas da página inicial
-│   ├── 00-modelo/         aula em branco para copiar
+│   ├── modelo/            aula em branco para copiar
+│   ├── 00-boas-vindas/    aula zero: motivação, formato e expectativas
 │   └── 01-aprender-a-abstrair/
 │       ├── index.html     casca padrão (igual em todas as aulas)
 │       └── conteudo.js    blocos, slides e roteiro
@@ -54,7 +55,7 @@ No topo do roteiro, **Abrir em outra janela** leva o roteiro para uma janela sep
 
 ## Criar uma aula nova
 
-1. Copie a pasta `aulas/00-modelo` para `aulas/NN-nome-da-aula` (ex.: `aulas/02-requisitos`).
+1. Copie a pasta `aulas/modelo` para `aulas/NN-nome-da-aula` (ex.: `aulas/02-requisitos`).
 2. Edite `conteudo.js`: número, título, blocos e slides. O `index.html` não precisa mudar.
 3. Adicione a aula em `aulas/catalogo.js`.
 
@@ -70,13 +71,14 @@ O `conteudo.js` da Aula 01 tem exemplo de todos os componentes. Cada slide é um
   notas: { fala: ["..."], perguntar: ["..."], observar: ["..."], transicao: "..." } }
 ```
 
-A capa usa `capa: { titulo, lead, extra }` no lugar de `html` e já sai com o logo e o nome do curso do tema.
+A capa usa `capa: { titulo, lead, extra, rotulo }` no lugar de `html` e já sai com o logo e o nome do curso do tema. `rotulo` troca o texto do topo (padrão: "curso — aula N de 8").
 
 ### Componentes prontos (`core/componentes.js`)
 
 - `C.cadeia([["Entradas","in"], ["Regras","rule"], ["Saídas","out"]])`: etiquetas ligadas por setas.
 - `C.fluxo(pecas)`: peças em sequência, cada uma com responsabilidade, entrada e saída.
 - `C.matriz({ colunas, linhas, celulas, vazio }, { passos: true })`: tabela colunas × linhas (ex.: peças × camadas).
+- `C.trilha(itens, { passos, destaque, colunas })`: cartões numerados em sequência, como as oito semanas do curso.
 - `C.mudancas(lista, dica)`: botões de "e se mudar?" que destacam células da matriz. O slide precisa ter `mudancas: lista`.
 
 As classes de layout disponíveis (`qlist`, `cols4`, `io`, `nest`, `tree`, `prompts`, `check`, `callout`, `ev`, `mit` e outras) estão em `core/slides.css`, cada grupo com um comentário.

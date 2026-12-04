@@ -49,6 +49,18 @@
     </div>
     <p class="verdict empty" id="verdict" aria-live="polite">${dica}</p>`;
 
+  /* Trilha do curso: cartões numerados em sequência (ex.: as 8 semanas).
+     itens: [{ n, titulo, sub }]
+     opcoes.passos: revela um cartão por vez (data-step)
+     opcoes.destaque: n do cartão a destacar
+     opcoes.colunas: quantos por linha (padrão 4) */
+  C.trilha = (itens, opcoes = {}) =>
+    `<ol class="trilha" style="grid-template-columns:repeat(${opcoes.colunas || 4}, 1fr)">${itens.map((it, i) =>
+      `<li class="${it.n === opcoes.destaque ? "on" : ""}"${opcoes.passos ? ` data-step="${i + 1}"` : ""}>
+        <span class="tn">${String(it.n).padStart(2, "0")}</span>
+        <b>${it.titulo}</b>${it.sub ? `<small>${it.sub}</small>` : ""}
+      </li>`).join("")}</ol>`;
+
   window.Componentes = C;
 
   /* Registro da aula: o conteudo.js chama Aula.definir({...}) */

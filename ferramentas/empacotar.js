@@ -43,7 +43,7 @@ function empacotar(pasta) {
 const args = process.argv.slice(2);
 if (args[0] === "--todas") {
   fs.readdirSync(path.join(raiz, "aulas"), { withFileTypes: true })
-    .filter(d => d.isDirectory() && d.name !== "00-modelo")
+    .filter(d => d.isDirectory() && d.name !== "modelo")
     .forEach(d => empacotar(path.join("aulas", d.name)));
 } else if (args[0]) {
   empacotar(args[0]);

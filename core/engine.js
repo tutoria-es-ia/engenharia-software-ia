@@ -67,7 +67,7 @@ function capa(c) {
     <div class="cover-main">
       <div class="cover-top">
         ${TEMA.logo ? `<span class="logo">${TEMA.logo}</span>` : ""}
-        <p class="cover-kicker">${TEMA.curso || ""}${TEMA.totalAulas ? ` — aula ${AULA.numero} de ${TEMA.totalAulas}` : ""}</p>
+        <p class="cover-kicker">${c.rotulo !== undefined ? c.rotulo : `${TEMA.curso || ""}${TEMA.totalAulas ? ` — aula ${AULA.numero} de ${TEMA.totalAulas}` : ""}`}</p>
       </div>
       <h1>${c.titulo || AULA.titulo}</h1>
       ${c.lead ? `<p class="s-lead">${c.lead}</p>` : ""}

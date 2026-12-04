@@ -71,14 +71,14 @@ São 26 slides, cerca de 74 min:
 ```
 theme/       identidade: cores e fontes (theme.css), nome, organização e logo (theme.js)
 core/        funcionalidades: motor, layout, biblioteca de slides, componentes, página inicial
-aulas/       conteúdo: catalogo.js, 00-modelo/, 01-aprender-a-abstrair/ (index.html + conteudo.js)
+aulas/       conteúdo: catalogo.js, modelo/, 01-aprender-a-abstrair/ (index.html + conteudo.js)
 ferramentas/ empacotar.js, que gera um .html único por aula
 index.html   página inicial com a lista de aulas
 README.md    como usar, criar aulas, trocar identidade e publicar
 CLAUDE.md    contexto e convenções para o Claude Code
 ```
 
-- **Aula nova:** copie `aulas/00-modelo`, edite o `conteudo.js` e adicione a aula ao `catalogo.js`.
+- **Aula nova:** copie `aulas/modelo`, edite o `conteudo.js` e adicione a aula ao `catalogo.js`.
 - **Identidade nova:** edite `theme/`, e todas as aulas mudam juntas.
 - **Componentes reutilizáveis:** `C.cadeia`, `C.fluxo`, `C.matriz`, `C.mudancas`.
 - **Publicação:** GitHub Pages a partir da `main`, pasta raiz.

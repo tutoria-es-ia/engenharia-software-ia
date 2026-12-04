@@ -281,3 +281,11 @@
 .mit .pr span { display: block; font-size: 17px; color: var(--text-2); margin-top: 2px; }
 .mit .av { font-size: 18px; font-weight: 600; color: var(--hit); display: flex; align-items: center; }
 
+
+/* trilha do curso (C.trilha) */
+.trilha { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.trilha li { position: relative; border-radius: 14px; padding: 14px 18px 16px; background: var(--surface-2); border: 1px solid var(--line); border-top: 5px solid var(--primary-soft); }
+.trilha li.on { border-top-color: var(--primary); background: var(--surface); box-shadow: var(--shadow); }
+.trilha .tn { display: block; font: 700 20px var(--font-mark); color: var(--primary); margin-bottom: 4px; }
+.trilha b { display: block; font-size: 22px; line-height: 1.2; }
+.trilha small { display: block; font-size: 15.5px; line-height: 1.35; color: var(--text-2); margin-top: 6px; }

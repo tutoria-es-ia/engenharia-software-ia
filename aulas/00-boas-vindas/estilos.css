@@ -1,0 +1,62 @@
+/* =====================================================================
+   Estilos só da Aula 00 (boas-vindas). Usa apenas variáveis do tema.
+   ===================================================================== */
+
+/* dúvidas sobre a profissão */
+.duvidas p { font-size: 40px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 14px; color: var(--text-2); }
+.duvidas + .callout { margin-top: 26px; font-size: 26px; }
+
+/* armagedom */
+.armagedom p { font-size: 30px; line-height: 1.35; margin: 0 0 18px; max-width: 46ch; }
+.armagedom p.hero { font-weight: 800; color: var(--primary); }
+
+/* PoC → MVP → produto */
+.jornada { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 16px; align-items: stretch; }
+.jornada .etapa { border-radius: 16px; padding: 20px 22px; background: var(--surface-2); border: 1px solid var(--line); position: relative; }
+.jornada .etapa h4 { font-size: 30px; margin: 0 0 10px; }
+.jornada .etapa p { font-size: 20px; line-height: 1.4; margin: 0; color: var(--text-2); }
+.jornada .etapa.poc { background: var(--resp-soft); border: 2px solid var(--resp-line); }
+.jornada .etapa.poc h4 { color: var(--resp); }
+.jornada .quem { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface); color: var(--resp); border: 1px solid var(--resp-line); }
+.jornada .arrow-r { align-self: center; }
+.jornada .seta { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.jornada .seta span { font-size: 18px; font-weight: 800; color: var(--hit); white-space: nowrap; }
+.jornada .seta::after { content: ""; width: 56px; height: 2px; background: var(--hit); }
+
+/* motivos sérios */
+.motivos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.motivos > div { position: relative; border-radius: 14px; padding: 16px 18px 14px; background: var(--surface-2); border: 1px solid var(--line); border-top: 4px solid var(--primary); }
+.motivos h4 { font-size: 22px; margin: 0 0 6px; }
+.motivos p { font-size: 17px; line-height: 1.38; margin: 0 0 10px; color: var(--text-2); }
+.motivos .sem { font: 700 14px var(--font-mark); color: var(--primary-strong); background: var(--primary-soft); border-radius: 999px; padding: 2px 10px; }
+
+/* o que me move */
+.vicio { margin-top: 26px; font-size: 30px; color: var(--primary); font-weight: 600; max-width: 40ch; }
+
+/* dois caminhos */
+.caminhos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cam { border-radius: 16px; padding: 20px 24px; position: relative; }
+.cam h4 { font-size: 22px; margin: 0 0 12px; }
+.cam ol { margin: 0; padding-left: 26px; }
+.cam li { font-size: 22px; line-height: 1.35; margin-bottom: 8px; }
+.cam.velho { border: 2px dashed var(--text-3); color: var(--text-2); }
+.cam.velho li:last-child { font-weight: 700; color: var(--text); }
+.cam.novo { border: 2px solid var(--primary); background: var(--surface); }
+.cam.novo h4 { color: var(--primary-strong); }
+.cam .loop { position: absolute; right: 20px; bottom: 16px; font: 700 16px var(--font-mark); color: var(--primary); }
+.cam .loop::before { content: "↻ "; }
+
+/* ritmo semanal */
+.ritmo { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 16px; align-items: center; }
+.ritmo > div:not(.arrow-r) { border-radius: 16px; padding: 20px 22px; background: var(--surface-2); border: 1px solid var(--line); height: 100%; }
+.ritmo .dia { font: 700 16px var(--font-mark); color: var(--primary); }
+.ritmo h4 { font-size: 30px; margin: 4px 0 8px; }
+.ritmo p { font-size: 19px; line-height: 1.4; margin: 0; color: var(--text-2); }
+.ritmo-total { margin: 26px 0 0; font-size: 24px; font-weight: 600; }
+
+/* dever de casa */
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.dupla > div { border-radius: 16px; padding: 22px 26px; background: var(--surface-2); border: 1px solid var(--line); }
+.dupla h4 { font-size: 28px; margin: 0 0 10px; }
+.dupla p { font-size: 21px; line-height: 1.45; margin: 0 0 12px; }
+.dupla p.nota { font-weight: 700; color: var(--primary); margin: 0; }
