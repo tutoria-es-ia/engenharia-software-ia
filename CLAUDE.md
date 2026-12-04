@@ -61,13 +61,14 @@ Sobreposição com a Aula 01: as quatro perguntas de "funcionar não é suficien
 
 ## Estado da Aula 01 (Aprender a abstrair)
 
-Blocos: Abertura, O que é abstrair, O modelo mental, Ao vivo (rachar a conta do bar), Camadas, E a IA nisso?, Fechamento, Desafio 01. São 37 slides, com cerca de 96 min: 72 min de conteúdo e 24 min do bloco do desafio. Usa `estilos.css` próprio, hoje só com visuais do bloco do desafio.
+Blocos: Abertura, O que é abstrair, O modelo mental, Ao vivo (rachar a conta do bar), Camadas, E a IA nisso?, Fechamento, Desafio 01. São 39 slides, com cerca de 103 min: 79 min de conteúdo e 24 min do bloco do desafio. Usa `estilos.css` próprio, hoje só com visuais do bloco do desafio.
 
 Decisões já tomadas com o autor:
 - O exemplo central é "rachar a conta do bar", com as peças Comanda, Consumo, Cálculo e Acerto.
 - O bloco de camadas entra como intuição (Tela, Regras, Dados). MVC é citado só de passagem; o tema volta na semana 3 (frontend, backend, banco) e na semana 5 (organização de código).
 - O slide "A frase é uma abstração. O que ela ignorou?" liga elicitação a abstração: abstração boa ignora por decisão, não por acaso. As técnicas de requisitos ficam para a semana 2.
 - O bloco de IA mostra o que acontece quando a IA infere (por fora: entradas, regras e saídas; por dentro: peças e camadas), com dados de Stack Overflow 2025, Kumar et al. (Microsoft, ASE 2025), He et al. (CMU, MSR 2026), Faros 2026, METR 2025 e o caso Replit/SaaStr (jul/2025). Depois vêm as práticas de mitigação.
+- **Experimento ao vivo** no bloco de IA: os dois pedidos do slide “A decomposição é o que você entrega para a IA” foram mandados de verdade para dois agentes, numa tentativa só e sem outro contexto. Os apps gerados ficam em `aulas/01-aprender-a-abstrair/experimento/` (`sem-modelo/` e `com-modelo/`) e aparecem em iframes lado a lado, seguidos de “Quem decidiu as regras?” (o que cada agente decidiu e o teste do centavo rodado nos dois: R$ 36,68/36,66/36,66 no vago; 36,66 para quem pagou e 36,67 para os outros no decomposto). O `dist/` empacotado não leva esses apps: para apresentar com eles, use o site ou o servidor local.
 - **Bloco Desafio 01** (12 slides): o produto nas 8 semanas, o cardápio de pedidos, as cinco entregas (modelo, mapa de camadas, PoC, cenários, diário de construção), um slide por ponto ambíguo e a defesa. Os exemplos são todos do racha: regras R1 a R4 (as mesmas do slide “Entradas, saídas e regras”), cenários C1 a C3 (C2 é o centavo), uma tabela regra → código → cenários e uma entrada de diário em que a IA arredonda para cima e o modelo guia a correção.
 - O centro do desafio é a PoC cobrir **exatamente** o modelo, nem menos, nem mais, e o diário mostrar como o modelo guiou a construção.
 - **Refatoração** entra no bloco do desafio (“por dentro muda, por fora não”), ligada à linguagem livre e aos cenários como rede de proteção. Volta na semana 5.

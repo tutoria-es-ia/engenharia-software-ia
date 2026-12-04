@@ -569,11 +569,65 @@ const SLIDES = [
       fala: [
         "A IA preenche lacunas com suposições. Pode até acertar, mas aí você tem um software cujas regras não foram decididas por ninguém.",
         "O pedido decomposto é a caixa e as camadas que montamos, só que escritas. A linha “Organização” vem direto do bloco de camadas: sem ela, é comum a IA misturar cálculo e tela.",
-        "Se der tempo e tiver projetor, rode os dois pedidos ao vivo e compare. (Gancho para a semana 4.)"
+        "Os dois pedidos foram de fato mandados para a IA: o próximo slide mostra os dois apps rodando. (Gancho para a semana 4.)"
       ],
       perguntar: ["Com o pedido vago, como vocês saberiam se o resultado está certo?"],
       observar: ["Se percebem que sem regras definidas não existe “certo” para comparar."],
-      transicao: "E se a gente mandar só o pedido vago? O que exatamente acontece?"
+      transicao: "A gente mandou os dois pedidos para a IA. Vejam o que voltou."
+    } },
+
+  { b: 5, min: 4, titulo: "Os dois pedidos, rodando",
+    html: `
+      <h2 class="s-title" style="max-width:none;margin-bottom:12px">Os dois pedidos, rodando.</h2>
+      <div class="s-body"><div class="ao-vivo">
+        <figure data-step="1"><figcaption><span class="k borda sm">Pedido vago</span>“Faz um app para rachar a conta do bar.”</figcaption><iframe src="experimento/sem-modelo/index.html" title="App gerado a partir do pedido vago" loading="lazy"></iframe></figure>
+        <figure data-step="2"><figcaption><span class="k out sm">Pedido decomposto</span>O modelo do slide anterior.</figcaption><iframe src="experimento/com-modelo/index.html" title="App gerado a partir do pedido decomposto" loading="lazy"></iframe></figure>
+      </div></div>`,
+    notas: {
+      fala: [
+        "Os dois apps foram gerados por IA, cada um a partir de um dos pedidos do slide anterior, sem nenhum outro contexto e numa tentativa só.",
+        "Rode o teste do centavo nos dois: 3 pessoas, R$ 100 divididos igualmente, taxa de 10%, Ana pagou. Peça para a turma prever o resultado antes de clicar.",
+        "Depois de clicar dentro de um app, clique fora dele (na borda do slide) para voltar a navegar com o teclado."
+      ],
+      perguntar: ["Qual dos dois está certo? (No vago não existe certo: ninguém decidiu as regras.)"],
+      observar: ["Quem julga pelo visual. Puxe para as regras: o mais bonito pode ser o que mais decidiu sozinho."],
+      transicao: "Vamos ver quem decidiu o quê em cada um."
+    } },
+
+  { b: 5, min: 3, titulo: "Quem decidiu as regras?",
+    html: `
+      <h2 class="s-title" style="max-width:none;margin-bottom:14px">Quem decidiu as regras?</h2>
+      <div class="s-body">
+        <div class="quem-decidiu">
+          <div class="vago" data-step="1"><h4>Pedido vago: a IA decidiu</h4><ul>
+            <li>Os centavos que sobram vão para quem está no começo da lista</li>
+            <li>Não pergunta quem pagou, então não existe acerto</li>
+            <li>Item sem ninguém marcado é dividido entre todos</li>
+            <li>A taxa é editável e guarda tudo no navegador</li>
+          </ul></div>
+          <div class="modelo" data-step="2"><h4>Pedido decomposto: a IA ainda decidiu</h4><ul>
+            <li>Arredondar cada parte ao centavo mais próximo</li>
+            <li>Item sem ninguém marcado trava o resultado com um aviso</li>
+            <li>Só uma pessoa paga a conta</li>
+            <li>Rodar o teste ao abrir e mostrar o placar</li>
+          </ul></div>
+        </div>
+        <div class="teste-c2" data-step="3">
+          <p><b>Teste do centavo</b>Ana: R$&nbsp;36,68. Bruno e Caio: R$&nbsp;36,66. Ninguém sabe se está certo.</p>
+          <p><b>Teste do centavo</b>Quem pagou: R$&nbsp;36,66. Os outros: R$&nbsp;36,67. Passou.</p>
+        </div>
+      </div>
+      <p class="s-foot" data-step="4">Nos dois a IA decidiu coisas. No segundo, as regras que importam eram suas, e havia um teste para conferir.</p>`,
+    notas: {
+      fala: [
+        "Resultado real: os dois apps foram gerados por IA, numa tentativa só, cada um com um dos pedidos. As listas vêm do que cada agente relatou ter decidido, e o teste do centavo foi rodado nos dois.",
+        "No vago, a IA tomou decisões razoáveis, mas que ninguém pediu. O “erro” de R$ 36,68 nem é erro: é uma regra diferente, que ninguém escolheu. E sem regras definidas não há como dizer qual está certa.",
+        "No decomposto, a IA também decidiu, mas coisas menores. Uma delas é ótima para discutir: item sem ninguém marcado. O pedido decomposto não falava disso, e os dois apps decidiram de jeitos opostos. É a regra “todo item tem alguém” da matriz, que faltou no pedido.",
+        "Feche com a ideia do bloco: decompor não elimina a inferência, mas diminui e deixa visível onde ela aconteceu."
+      ],
+      perguntar: ["Qual decisão da coluna da direita vocês teriam colocado no pedido?"],
+      observar: ["Se percebem que o pedido decomposto também tinha um buraco, e que isso é normal: a construção revela o que o modelo não previu."],
+      transicao: "Isso não é só o nosso exemplo. Vejam o que acontece em geral quando a gente não decide."
     } },
 
   { b: 5, min: 3, titulo: "Quando você não decide, a IA infere",
