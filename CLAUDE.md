@@ -9,7 +9,12 @@ Apresentações com roteiro do tutor para o curso **Engenharia de Software na Er
 Os planos das aulas (plano geral e um documento por aula) estão numa pasta do Google Drive do autor:
 https://drive.google.com/drive/u/0/folders/1219iYA1qXGyzB9t3ZWj_ml6O4AmR_hQT
 
-Os **desafios semanais ficam fora destas apresentações**: o autor quer vários desafios preparados e isolados, em material separado. Não misture desafio dentro do conteúdo de uma aula; o último slide da aula só faz a ponte.
+Os **enunciados dos desafios** ficam no repositório público da turma, [tutoria-es-ia/turma-piloto](https://github.com/tutoria-es-ia/turma-piloto), um por pasta (`desafio-01/`, `desafio-02/`...), com o modelo da ficha de entrega em `desafio-NN/entregas/_modelo.md`. Cada aula termina com um bloco que **apresenta o desafio** e explica, com o exemplo da própria aula, os pontos do enunciado que costumam ficar ambíguos para quem lê sozinho. Regras para esse bloco:
+- O enunciado do repositório da turma é a fonte. Se mudar lá, atualize a aula (e vice-versa).
+- Nunca resolva nos slides um tema do cardápio. Os exemplos usam o caso da aula (na Aula 01, o racha da conta).
+- As notas privadas do tutor (o que cada pedido não diz, pistas, mudanças surpresa da defesa) ficam no projeto "Tutoria" do Claude, fora de qualquer repositório público. Não as coloque em slides nem no roteiro.
+
+Modelo de entrega: o aluno mantém o próprio produto num repositório dele (o portfólio, que evolui nas 8 semanas; pode ser privado, com @Hercilio1 como colaborador), marca a versão entregue com uma tag (`semana-01`) e abre um PR no repositório da turma só com a ficha. A avaliação é nos comentários do PR; o merge acontece depois da defesa.
 
 Todo o conteúdo é em **português do Brasil**.
 
@@ -35,6 +40,7 @@ Regras que decorrem disso:
 - `min` é o tempo sugerido. O total aparece no mapa (`M`).
 - Texto visível usa aspas tipográficas “ ” e apóstrofo ’. Aspas retas só em código.
 - Sem emoji nos slides.
+- Código e pseudocódigo nos slides usam `var(--font-mono)`. Valores como “R$ 22,00” levam espaço inseparável (`R$&nbsp;22,00`) para não quebrar linha.
 - Dados e números citados em slide precisam de fonte (autor, instituição, ano) no próprio slide, e a nota do tutor deve trazer as ressalvas.
 
 ## Como verificar
@@ -55,15 +61,19 @@ Sobreposição com a Aula 01: as quatro perguntas de "funcionar não é suficien
 
 ## Estado da Aula 01 (Aprender a abstrair)
 
-Blocos: Abertura, O que é abstrair, O modelo mental, Ao vivo (rachar a conta do bar), Camadas, E a IA nisso?, Fechamento. São 26 slides, com cerca de 74 min.
+Blocos: Abertura, O que é abstrair, O modelo mental, Ao vivo (rachar a conta do bar), Camadas, E a IA nisso?, Fechamento, Desafio 01. São 37 slides, com cerca de 96 min: 72 min de conteúdo e 24 min do bloco do desafio. Usa `estilos.css` próprio, hoje só com visuais do bloco do desafio.
 
 Decisões já tomadas com o autor:
 - O exemplo central é "rachar a conta do bar", com as peças Comanda, Consumo, Cálculo e Acerto.
 - O bloco de camadas entra como intuição (Tela, Regras, Dados). MVC é citado só de passagem; o tema volta na semana 3 (frontend, backend, banco) e na semana 5 (organização de código).
 - O slide "A frase é uma abstração. O que ela ignorou?" liga elicitação a abstração: abstração boa ignora por decisão, não por acaso. As técnicas de requisitos ficam para a semana 2.
 - O bloco de IA mostra o que acontece quando a IA infere (por fora: entradas, regras e saídas; por dentro: peças e camadas), com dados de Stack Overflow 2025, Kumar et al. (Microsoft, ASE 2025), He et al. (CMU, MSR 2026), Faros 2026, METR 2025 e o caso Replit/SaaStr (jul/2025). Depois vêm as práticas de mitigação.
+- **Bloco Desafio 01** (12 slides): o produto nas 8 semanas, o cardápio de pedidos, as cinco entregas (modelo, mapa de camadas, PoC, cenários, diário de construção), um slide por ponto ambíguo e a defesa. Os exemplos são todos do racha: regras R1 a R4 (as mesmas do slide “Entradas, saídas e regras”), cenários C1 a C3 (C2 é o centavo), uma tabela regra → código → cenários e uma entrada de diário em que a IA arredonda para cima e o modelo guia a correção.
+- O centro do desafio é a PoC cobrir **exatamente** o modelo, nem menos, nem mais, e o diário mostrar como o modelo guiou a construção.
+- **Refatoração** entra no bloco do desafio (“por dentro muda, por fora não”), ligada à linguagem livre e aos cenários como rede de proteção. Volta na semana 5.
 
 Em aberto:
+- O bloco do desafio pode virar uma parte 2, apresentada separada, se a aula ficar longa demais.
 - A meta original era cerca de 62 min. Cortes sugeridos: juntar "O que continua sendo seu" com "Como reduzir a inferência"; encurtar a abertura e o metrô; levar o METR só para o roteiro.
 - Talvez trocar Tela/Regras/Dados pelos termos técnicos (apresentação, negócio, persistência).
 

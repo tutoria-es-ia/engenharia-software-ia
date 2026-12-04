@@ -8,5 +8,5 @@ window.CATALOGO = [
   { numero: 0, titulo: "Boas-vindas", pasta: "00-boas-vindas", status: "rascunho",
     resumo: "Por que engenharia de software ainda importa, o que me move, como vamos aprender, as oito semanas e o que espero de vocês." },
   { numero: 1, titulo: "Aprender a abstrair", pasta: "01-aprender-a-abstrair", status: "rascunho",
-    resumo: "Abstração, decomposição, entradas, regras e saídas, camadas e o que acontece quando deixamos a IA inferir." }
+    resumo: "Abstração, decomposição, entradas, regras e saídas, camadas, o que acontece quando deixamos a IA inferir e o Desafio 01." }
 ];

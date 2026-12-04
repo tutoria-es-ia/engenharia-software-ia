@@ -88,7 +88,8 @@ CLAUDE.md    contexto e convenções para o Claude Code
 - [ ] Subir o repositório no GitHub (pelo Claude Code) e ativar o GitHub Pages.
 - [ ] Decidir o tempo da Aula 01: manter 74 min ou voltar para cerca de 62. Cortes sugeridos: juntar "O que continua sendo seu" com "Como reduzir a inferência"; encurtar a abertura e o metrô; levar o METR só para o roteiro.
 - [ ] Decidir se as camadas continuam como Tela/Regras/Dados ou passam a usar termos técnicos.
-- [ ] Preparar os desafios semanais em material separado.
+- [x] Desafio 01 publicado em [turma-piloto/desafio-01](https://github.com/tutoria-es-ia/turma-piloto/tree/main/desafio-01) e apresentado no bloco final da Aula 01, com refatoração introduzida no mesmo bloco.
+- [ ] Preparar os desafios das próximas semanas no repositório da turma.
 - [ ] Criar as próximas aulas a partir do modelo.
 
 ## Links

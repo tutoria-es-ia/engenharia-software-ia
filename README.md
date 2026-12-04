@@ -2,6 +2,8 @@
 
 Apresentações com roteiro do tutor, uma por aula. Cada aula abre no navegador, sem instalar nada, e tem slides com revelação passo a passo, roteiro (na lateral ou numa janela separada), mapa da aula, cronômetro e modo apresentação.
 
+Os enunciados dos desafios semanais ficam no repositório da turma, [turma-piloto](https://github.com/tutoria-es-ia/turma-piloto). Cada aula termina com um bloco que apresenta o desafio da semana.
+
 ## Organização em camadas
 
 O repositório segue a mesma ideia que a Aula 01 ensina: cada camada tem uma responsabilidade e não sabe dos detalhes das outras.
