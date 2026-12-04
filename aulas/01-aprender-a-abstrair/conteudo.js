@@ -26,7 +26,53 @@ const BLOCOS = [
   { nome: "Ao vivo: rachar a conta" },
   { nome: "Camadas" },
   { nome: "E a IA nisso?" },
-  { nome: "Fechamento" }
+  { nome: "Fechamento" },
+  { nome: "Desafio 01" }
+];
+
+/* ---------- Bloco do Desafio 01 ----------
+   O enunciado completo fica no repositório da turma (tutoria-es-ia/turma-piloto).
+   Aqui só se apresenta o desafio e se explicam, com o exemplo do racha, os pontos
+   que costumam ficar ambíguos para quem lê o enunciado sozinho.
+   Nunca use um tema do cardápio como exemplo resolvido. */
+const REPO_TURMA = "github.com/tutoria-es-ia/turma-piloto";
+
+/* O que o produto de cada aluno ganha a cada semana (segue o plano geral) */
+const PRODUTO = [
+  { n: 1, titulo: "Modelo e PoC",          sub: "As regras rodando no terminal" },
+  { n: 2, titulo: "MVP planejado",         sub: "Escopo da primeira versão e uma funcionalidade" },
+  { n: 3, titulo: "Tela, API e banco",     sub: "Uma ação de ponta a ponta" },
+  { n: 4, titulo: "Com agentes",           sub: "Uma tarefa feita de dois jeitos, comparados" },
+  { n: 5, titulo: "Organizado",            sub: "Git, módulos e uma refatoração" },
+  { n: 6, titulo: "Testado e mais seguro", sub: "Uma falha corrigida, testes e um risco verificado" },
+  { n: 7, titulo: "No ar",                 sub: "Rodando fora do localhost, com logs" },
+  { n: 8, titulo: "Requisito novo",        sub: "Uma evolução sem quebrar o que já existe" }
+];
+
+/* Cardápio: o mesmo texto do enunciado no repositório da turma */
+const PEDIDOS = [
+  { nome: "Bolão",      txt: "Todo campeonato a gente faz bolão na firma e eu conto os pontos na mão. Queria algo que calculasse os pontos de cada um e mostrasse o ranking." },
+  { nome: "Agenda",     txt: "Sou barbeiro, trabalho sozinho e às vezes marco dois clientes no mesmo horário. Queria que o cliente visse os horários livres e marcasse." },
+  { nome: "Pelada",     txt: "Toda quinta é a mesma briga: quem confirmou, quem ficou de fora e time desequilibrado. Queria algo que fechasse a lista e sorteasse os times." },
+  { nome: "Fidelidade", txt: "Tenho uma cafeteria com cartão de carimbo e o pessoal vive perdendo. Queria trocar por pontos: comprou, acumula, troca por um café." },
+  { nome: "Empréstimo", txt: "No meu prédio o pessoal empresta furadeira, escada, cadeira de praia… e ninguém sabe com quem está. Queria controlar quem pegou o quê e até quando." }
+];
+
+/* As cinco entregas e a pergunta que cada uma responde */
+const ENTREGAS = [
+  { nome: "Modelo do problema",   q: "O que o sistema faz?",                d: "Entradas, regras, saídas, responsabilidades e as decisões." },
+  { nome: "Mapa de camadas",      q: "Onde cada coisa vai morar?",          d: "Uma hipótese do sistema inteiro, da pessoa até o dado." },
+  { nome: "Prova de conceito",    q: "O modelo se sustenta?",               d: "Só as regras, rodando no terminal." },
+  { nome: "Cenários",             q: "Como você sabe?",                     d: "Entrada e saída esperada, rodados de verdade." },
+  { nome: "Diário de construção", q: "Como você foi do modelo ao código?",  d: "As iterações: o que divergiu e o que você fez." }
+];
+
+/* Regras do racha, numeradas como o desafio pede (as mesmas do slide "Entradas, saídas e regras") */
+const REGRAS_RACHA = [
+  ["R1", "Cada item é dividido entre quem consumiu"],
+  ["R2", "A taxa incide sobre o consumo de cada um"],
+  ["R3", "O ajuste de centavos fica com quem pagou"],
+  ["R4", "A soma de tudo tem que bater com a conta"]
 ];
 
 /* Peças do fluxo (corte horizontal: em que ordem) */
@@ -694,35 +740,319 @@ const SLIDES = [
       ],
       perguntar: ["Qual dessas perguntas vocês costumam pular?"],
       observar: [],
-      transicao: "Agora é a vez de vocês aplicarem isso sozinhos."
+      transicao: "Agora é a vez de vocês aplicarem isso sozinhos, num problema de verdade."
     } },
 
-  { b: 6, min: 2, titulo: "Próximo passo: o desafio",
+  /* ---------------- Bloco 8: Desafio 01 ---------------- */
+  { b: 7, min: 2, titulo: "O começo de um produto",
     html: `
-      <h2 class="s-title">Agora é com vocês.</h2>
-      <div class="s-body"><div class="next">
-        <div class="card"><h4>Desafio da semana</h4><p>Partir de um problema delimitado, representar a solução e construir uma pequena prova de conceito com ajuda da IA.</p></div>
-        <div class="side">
-          <p><b>Entrega e defesa</b>Na próxima sexta</p>
-          <p><b>Na defesa</b>Explicar as peças, como se conectam e prever um caso novo</p>
-        </div>
-      </div></div>`,
+      <h2 class="s-title">O desafio de hoje é o começo de um produto.</h2>
+      <p class="s-lead">O tema que vocês escolherem agora evolui até a semana 8 e vira projeto de portfólio.</p>
+      <div class="s-body">${C.trilha(PRODUTO, { destaque: 1 })}</div>`,
     notas: {
       fala: [
-        "Transição para a apresentação do desafio (material separado).",
-        "Reforce o que será observado: se enxergam as peças, explicam como se conectam e preveem o comportamento num caso novo."
+        "Cada desafio da tutoria faz evoluir o mesmo produto. O que eles decidirem hoje vai ser cobrado, mudado e refatorado nas próximas semanas.",
+        "Por isso o código fica num repositório de cada um, que vira portfólio, e não no repositório da turma.",
+        "Não precisa detalhar as semanas. A ideia é só mostrar que hoje é a primeira peça."
       ],
-      perguntar: ["Dúvidas sobre o modelo antes de partirmos para o desafio?"],
+      perguntar: ["Que tipo de projeto vocês gostariam de mostrar numa entrevista?"],
       observar: [],
-      transicao: "Abrir o material do desafio."
+      transicao: "Para começar, cada um escolhe um pedido."
+    } },
+
+  { b: 7, min: 2, titulo: "O cardápio",
+    html: `
+      <h2 class="s-title" style="margin-bottom:14px">Escolham um pedido.</h2>
+      <div class="s-body"><div class="pedidos">
+        ${PEDIDOS.map(p => `<div class="pedido"><h4>${p.nome}</h4><p>“${p.txt}”</p></div>`).join("")}
+        <div class="pedido proprio"><h4>Seja o seu próprio cliente</h4><p>Escreva o seu pedido em até três frases e abra uma issue no repositório da turma. Precisa ter regras que mudam, mais de um tipo de usuário e dados para guardar.</p></div>
+      </div></div>
+      <p class="s-foot">Os pedidos são incompletos de propósito. Descobrir o que eles não dizem faz parte do desafio.</p>`,
+    notas: {
+      fala: [
+        "Leia um ou dois em voz alta, no tom de cliente. Todos têm o mesmo tamanho: regras que mudam, mais de um tipo de usuário e dados para guardar.",
+        "Igual à frase do racha: cada pedido é uma abstração que ignorou coisas sem querer. O trabalho deles começa pela triagem.",
+        "Tema próprio vale, desde que passe nos três critérios. O pedido vai numa issue do repositório da turma, e o aluno só começa depois do seu ok.",
+        "O que cada pedido não diz, as pistas e as mudanças surpresa da defesa estão nas suas notas privadas. Não leia em voz alta."
+      ],
+      perguntar: ["No pedido da agenda: o que ele não diz?"],
+      observar: ["Quem escolhe pelo tema que parece mais fácil. Avise que todos têm o mesmo tamanho."],
+      transicao: "Escolhido o pedido, o que entregar?"
+    } },
+
+  { b: 7, min: 2, titulo: "O que entregar",
+    html: `
+      <h2 class="s-title">Cinco peças, cada uma responde uma pergunta.</h2>
+      <div class="s-body"><div class="entregas">
+        ${ENTREGAS.map((e, i) => `<div data-step="${i + 1}"><span class="n">${i + 1}</span><h4>${e.nome}</h4><p class="q">${e.q}</p><p class="d">${e.d}</p></div>`).join("")}
+      </div></div>
+      <p class="s-foot" data-step="6">Tudo fica no repositório do produto de vocês. A seguir, cada peça com o exemplo do racha.</p>`,
+    notas: {
+      fala: [
+        "Leia como uma cadeia: o modelo diz o que o sistema faz; o mapa imagina onde cada coisa vai morar; a PoC testa se o modelo se sustenta; os cenários são a evidência; o diário conta o caminho.",
+        "Ligue com as quatro perguntas do começo da aula: o que construiu, por que funciona, como sabe, onde pode falhar.",
+        "Avise que os exemplos dos próximos slides são do racha, de propósito. Ninguém vai ver o próprio tema resolvido."
+      ],
+      perguntar: ["Qual dessas peças faz sentido sem as outras? (Nenhuma: uma PoC sem modelo não tem o que provar.)"],
+      observar: [],
+      transicao: "Vamos abrir cada uma, começando pelo modelo."
+    } },
+
+  { b: 7, min: 2, titulo: "Modelo: decidir é com vocês",
+    html: `
+      <h2 class="s-title" style="margin-bottom:14px">O pedido não diz? Vocês decidem, e escrevem.</h2>
+      <div class="s-body">
+        <div class="modelo-ex">
+          <div class="col" data-step="1"><span class="k rule">Regras numeradas</span><ol class="rn">
+            ${REGRAS_RACHA.map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join("")}
+          </ol></div>
+          <div class="dec-card" data-step="2"><h4>Uma decisão, com o motivo</h4>
+            <p class="d">O centavo que sobra fica com quem pagou.</p>
+            <p><b>Por quê:</b> alguém precisa absorver a diferença, e quem pagou já está adiantando o dinheiro.</p>
+            <p class="tl">Triagem: precisa decidir agora, porque muda a saída.</p>
+          </div>
+        </div>
+        <div class="callout info" data-step="3"><b>Pode inventar a regra?</b> Pode e deve: decidir é o trabalho. O que não pode é decidir sem registrar, ou deixar a IA decidir por vocês.</div>
+      </div>`,
+    notas: {
+      fala: [
+        "Essa é a dúvida número um: “o pedido não fala de empate no ranking, o que eu faço?”. Resposta: decidam, como se tivessem perguntado ao cliente, e registrem o motivo.",
+        "Numerar as regras parece burocracia, mas é o que permite apontar depois onde cada regra está no código e qual cenário a verifica.",
+        "Formato livre: texto, tabela ou diagrama. O que importa é a decisão estar escrita no modelo, e não só escondida no código."
+      ],
+      perguntar: ["Alguém decidiria o centavo de outro jeito? Com que motivo?"],
+      observar: ["Se entendem que não existe decisão certa, existe decisão justificada."],
+      transicao: "O modelo diz o que o sistema faz. Agora: onde cada coisa vai morar?"
+    } },
+
+  { b: 7, min: 3, titulo: "Mapa de camadas",
+    html: `
+      <h2 class="s-title" style="margin-bottom:14px">Descer um nível: o que é cada caixa?</h2>
+      <div class="s-body">
+        <div class="mapa">
+          <div class="mrow L-1" data-step="1"><h4>Tela</h4><p class="real">Uma página no celular</p><p class="mora">digitar itens, marcar quem consumiu, mostrar quem paga quem</p></div>
+          <div class="mrow L-2" data-step="2"><h4>Regras</h4><p class="real">Um programa num servidor</p><p class="mora">R1 a R4 <span class="poc">a PoC é só esta linha</span></p></div>
+          <div class="mrow L-3" data-step="3"><h4>Dados</h4><p class="real">Um banco de dados</p><p class="mora">itens, quem consumiu o quê, quem pagou</p></div>
+          <div class="mrow fora" data-step="4"><h4>Fora do app</h4><p class="real">WhatsApp</p><p class="mora">mandar o resumo para a mesa</p></div>
+        </div>
+        <div class="acao" data-step="5"><b>Uma ação, ida e volta:</b> toca em “dividir” → o pedido chega ao servidor → busca itens e consumo no banco → R1 a R4 calculam → a tela mostra quem paga quem.</div>
+      </div>
+      <p class="s-foot" data-step="6">Não existe mapa certo. Existe mapa em que cada camada tem um motivo.</p>`,
+    notas: {
+      fala: [
+        "Na aula, o racha parou em três caixas. No desafio, eles descem um nível: o que cada caixa seria de verdade, mesmo sem saber construir ainda.",
+        "Mostre a peça fora do app (o WhatsApp). Cada tema do cardápio tem uma peça menos óbvia; as pistas estão nas suas notas.",
+        "É hipótese: tela e banco aparecem no mapa, mas não na PoC. Imaginado não é construído. Esse é o ponto que mais confunde quem lê “sem tela, sem banco” no enunciado.",
+        "O cálculo poderia rodar no próprio celular, sem servidor. Também vale, se tiver motivo. É isso que vamos cobrar: motivo, não acerto.",
+        "Se a IA sugerir uma arquitetura gigante, a pergunta é a mesma: por que essa camada existe? Se não souberem responder, cortem. Na semana 3 eles comparam este mapa com o que construíram."
+      ],
+      perguntar: ["Por que o cálculo num servidor e não no celular? E o contrário?"],
+      observar: ["Se entendem que errar a hipótese não é problema; não ter motivo é."],
+      transicao: "Do mapa inteiro, a PoC constrói só uma linha. Mas tem que construir exatamente ela."
+    } },
+
+  { b: 7, min: 2, titulo: "PoC: exatamente o modelo",
+    html: `
+      <h2 class="s-title" style="margin-bottom:14px">A PoC cobre exatamente o modelo.</h2>
+      <div class="s-body">
+        <div class="poc-ex">
+          <div class="nm">
+            <p data-step="1"><b>Nem menos.</b> Toda regra do modelo está no código.</p>
+            <p data-step="2"><b>Nem mais.</b> Nada no código que o modelo não decidiu.</p>
+            <p class="ia" data-step="3">A IA inventou uma regra? Ou ela vira decisão no modelo, ou sai do código.</p>
+          </div>
+          <table class="rastro" data-step="4">
+            <thead><tr><th>Regra do modelo</th><th>Onde está no código</th><th>Cenários</th></tr></thead>
+            <tbody>
+              <tr><td><b>R1</b> Item dividido entre quem consumiu</td><td><code>dividir_itens()</code></td><td>C1, C3</td></tr>
+              <tr><td><b>R2</b> Taxa sobre o consumo de cada um</td><td><code>aplicar_taxa()</code></td><td>C1, C2, C3</td></tr>
+              <tr><td><b>R3</b> Centavo fica com quem pagou</td><td><code>ajustar_centavos()</code></td><td>C2</td></tr>
+              <tr><td><b>R4</b> A soma bate com a conta</td><td><code>conferir_total()</code></td><td>todos</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="s-foot" data-step="5">Construindo, apareceu algo que o modelo não previa? Voltem e atualizem o modelo. É a abstração sendo testada.</p>`,
+    notas: {
+      fala: [
+        "Este é o coração do desafio. O que vale não é a PoC rodar: é ela ser uma tradução fiel do modelo. Se a abstração foi bem feita, o código sai quase direto dela.",
+        "Nem menos: regra do modelo que não está no código é promessa não cumprida. Nem mais: regra no código que o modelo não tem é decisão que ninguém tomou, normalmente da IA.",
+        "A tabela é o jeito de mostrar isso. Cada linha liga a regra ao código e aos cenários que a verificam. Na defesa, você escolhe uma regra e eles mostram onde ela está.",
+        "Atualizar o modelo durante a construção não é erro. É o que a gente quer ver no diário."
+      ],
+      perguntar: ["Se a IA tivesse colocado um desconto para quem pagou, o que vocês fariam?"],
+      observar: ["Se percebem que “nem mais” é tão importante quanto “nem menos”."],
+      transicao: "Tem uma exigência técnica que costuma confundir. Vamos olhar com calma."
+    } },
+
+  { b: 7, min: 2, titulo: "Regras longe do terminal",
+    html: `
+      <h2 class="s-title">Na PoC, o terminal faz o papel da Tela.</h2>
+      <div class="s-body">
+        <div class="sep">
+          <div class="cx L-1" data-step="1"><h4>Terminal <span>a “tela” da PoC</span></h4><pre>ler a conta digitada
+chamar dividir(conta)
+imprimir quem paga quem</pre></div>
+          <div class="arrow-r" data-step="2" aria-hidden="true"></div>
+          <div class="cx L-2" data-step="2"><h4>Regras <span>sem teclado e sem imprimir nada</span></h4><pre>dividir(conta):
+  aplica R1, R2, R3 e R4
+  devolve quanto cada um deve</pre></div>
+        </div>
+        <div class="callout info" data-step="3"><b>Por que separar:</b> na semana 3 o terminal vira uma tela de verdade, e <code>dividir()</code> continua igual. Ela recebe dados e devolve dados.</div>
+      </div>`,
+    notas: {
+      fala: [
+        "No enunciado está “as regras ficam separadas da entrada e da saída”. Traduza: a função que calcula não pergunta nada a ninguém e não escreve nada na tela.",
+        "É o bloco de camadas aplicado ao código: o terminal é a Tela da PoC, e as Regras não sabem que ele existe.",
+        "O pseudocódigo é de propósito. A linguagem é livre, e a separação vale em qualquer uma."
+      ],
+      perguntar: ["Se amanhã a conta vier de um arquivo em vez do teclado, o que muda? (Só o lado do terminal.)"],
+      observar: ["Quem já programa e costuma misturar leitura do teclado e impressão com a conta. Vale mostrar como isso fica."],
+      transicao: "E como provar que a PoC faz o que o modelo diz? Com cenários."
+    } },
+
+  { b: 7, min: 2, titulo: "Cenários",
+    html: `
+      <h2 class="s-title" style="margin-bottom:14px">Cenários: entrada e saída esperada.</h2>
+      <div class="s-body">
+        <table class="cen">
+          <thead><tr><th></th><th>Entrada</th><th>Saída esperada</th></tr></thead>
+          <tbody>
+            <tr data-step="1"><td><b>C1</b></td><td>4 pessoas, R$&nbsp;100 divididos igualmente, taxa de&nbsp;10%</td><td>R$&nbsp;27,50 cada</td></tr>
+            <tr data-step="2"><td><b>C2</b> <span class="k borda sm">borda</span></td><td>3 pessoas, R$&nbsp;100 divididos igualmente, taxa de&nbsp;10%, Ana pagou</td><td>Bruno e Caio: R$&nbsp;36,67. Ana: R$&nbsp;36,66</td></tr>
+            <tr data-step="3"><td><b>C3</b></td><td>Cerveja de R$&nbsp;20 só da Ana, petisco de R$&nbsp;60 para os três, taxa de&nbsp;10%</td><td>Ana: R$&nbsp;44,00. Bruno e Caio: R$&nbsp;22,00</td></tr>
+          </tbody>
+        </table>
+        <div class="cen-rod" data-step="4">
+          <p><b>Rodou de verdade?</b>Colem a saída do terminal, ou façam um script que roda todos.</p>
+          <p><b>Não bateu?</b>Contem o que fizeram. Isso também é evidência.</p>
+          <p><b>Testes automatizados</b>chegam na semana 6. Quem quiser adiantar, ótimo.</p>
+        </div>
+      </div>`,
+    notas: {
+      fala: [
+        "Caso de borda é a situação em que o cliente não pensou: o centavo, uma pessoa só, uma conta zerada. O mínimo do desafio é de cinco cenários, dois deles de borda.",
+        "Numerar os cenários é o que liga cada um às regras, na tabela da PoC.",
+        "Não precisa de ferramenta de teste. Rodar e mostrar a saída basta. O que vale é o hábito de prever antes e conferir depois, como fizemos com o centavo."
+      ],
+      perguntar: ["Que outro caso de borda vocês testariam no racha?"],
+      observar: ["Quem propõe casos que podem quebrar, e não casos que já sabe que passam."],
+      transicao: "Falta contar como foi o caminho até aqui. Esse é o diário."
+    } },
+
+  { b: 7, min: 2, titulo: "Diário de construção",
+    html: `
+      <h2 class="s-title" style="margin-bottom:14px">O diário conta o caminho até a PoC.</h2>
+      <div class="s-body">
+        <div class="diario">
+          <div class="entrada" data-step="1">
+            <h4>Iteração 2</h4>
+            <p><b>Pedi:</b> implementar R1 a R3, com as regras do modelo e o cenário C2 como contexto.</p>
+            <p><b>Veio:</b> o cálculo certo, mas arredondando cada parte para cima.</p>
+            <p class="div"><b>Divergiu:</b> cobrou R$&nbsp;110,01 de uma conta de R$&nbsp;110,00. Contraria R3 e R4. <span class="k borda sm">a IA decidiu</span></p>
+            <p><b>Fiz:</b> mostrei R3 e C2 de novo e pedi o ajuste para quem pagou. C2 passou.</p>
+          </div>
+          <div class="side" data-step="2">
+            <p><b>O mínimo</b>Um momento em que a IA decidiu uma regra por vocês.</p>
+            <p><b>E também</b>Uma correção guiada pelo modelo: vocês sabiam que estava errado porque o modelo dizia outra coisa.</p>
+            <p><b>Não precisa</b>Colar a conversa inteira. O que importa são as decisões.</p>
+          </div>
+        </div>
+      </div>`,
+    notas: {
+      fala: [
+        "Mostre o formato de uma entrada: pedi, veio, divergiu, fiz. Uma iteração para cada pedido à IA que importou.",
+        "O exemplo tem as duas coisas que o mínimo exige: a IA decidiu uma regra (arredondar para cima) e a correção veio do modelo (R3, R4 e C2 diziam outra coisa).",
+        "O diário mostra se o modelo guiou a construção ou se foi escrito depois, para justificar o código. É aqui que a avaliação olha com mais cuidado.",
+        "Se a construção revelou um buraco no modelo, isso entra no diário e na ficha, no campo “O que a construção mudou no modelo”."
+      ],
+      perguntar: ["Como vocês perceberiam os R$ 110,01 se não existisse a R4?"],
+      observar: ["Quem acha que o diário serve para provar que usou pouca IA. Não serve: ele mostra como vocês decidiram."],
+      transicao: "Uma última ideia antes da entrega. Ela explica por que a linguagem é livre."
+    } },
+
+  { b: 7, min: 2, titulo: "Refatorar",
+    html: `
+      <h2 class="s-title">Refatorar: por dentro muda, por fora não.</h2>
+      <div class="s-body">
+        <div class="refat">
+          <div class="ver" data-step="1"><h4>Antes</h4><p>Tudo num arquivo só, com a conta misturada à leitura do teclado.</p><div class="cs"><span>C1</span><span>C2</span><span>C3</span>batem</div></div>
+          <div class="arrow-r" data-step="2" aria-hidden="true"></div>
+          <div class="ver" data-step="2"><h4>Depois</h4><p>Regras separadas do terminal e nomes melhores. Ou até outra linguagem.</p><div class="cs"><span>C1</span><span>C2</span><span>C3</span>continuam batendo</div></div>
+        </div>
+        <div class="callout info" data-step="3"><b>Os cenários são a rede de proteção:</b> se todos continuam batendo, o comportamento não mudou. Por isso a linguagem é livre: se mais para frente fizer sentido trocar, troquem. Refatorar faz parte do dia a dia.</div>
+      </div>`,
+    notas: {
+      fala: [
+        "Defina: refatorar é reorganizar o código (nomes, peças, até a linguagem) sem mudar o que ele faz.",
+        "Como saber que não mudou? Pelos cenários. Sem eles, toda mudança é um salto no escuro.",
+        "Ligue com camadas: quando as regras estão separadas, dá para mexer numa parte sem as outras perceberem. A separação deixa a refatoração barata.",
+        "Linguagem livre: quem começar numa linguagem e quiser outra na semana 3, para a web, pode trocar. Reescrever com os mesmos cenários batendo também é refatorar. O tema volta com força na semana 5.",
+        "Diferencie de mudar a regra: “aniversariante não paga” muda o comportamento, então não é refatoração."
+      ],
+      perguntar: ["Lembram da conta da taxa dentro do botão? Tirar ela de lá é refatorar ou mudar a regra? (Refatorar: o resultado é o mesmo.)"],
+      observar: ["Se distinguem mudar o comportamento de mudar a organização."],
+      transicao: "Agora, a parte prática: como entregar."
+    } },
+
+  { b: 7, min: 2, titulo: "Como entregar",
+    html: `
+      <h2 class="s-title" style="margin-bottom:14px">O código fica com vocês. Para cá vem o link.</h2>
+      <div class="s-body">
+        <div class="entrega">
+          <div class="et" data-step="1"><span class="onde">no seu GitHub</span><h4>Repositório do produto</h4><p>Código, documentos e README. A versão entregue ganha a tag <code>semana-01</code>.</p></div>
+          <div class="seta" data-step="2"><span>link</span><div class="arrow-r" aria-hidden="true"></div></div>
+          <div class="et" data-step="2"><span class="onde">no seu fork</span><h4>Ficha de entrega</h4><p>Um arquivo com o seu usuário em <code>desafio-01/entregas/</code>, com os links para cada peça.</p></div>
+          <div class="seta" data-step="3"><span>pull request</span><div class="arrow-r" aria-hidden="true"></div></div>
+          <div class="et alvo" data-step="3"><span class="onde">tutoria-es-ia/turma-piloto</span><h4>Repositório da turma</h4><p>A avaliação acontece nos comentários. Depois da defesa, a ficha entra na galeria.</p></div>
+        </div>
+        <div class="faq" data-step="4">
+          <p><b>Repositório privado?</b>Convidem @Hercilio1 como colaborador.</p>
+          <p><b>Tema próprio?</b>Uma issue no repositório da turma, antes de começar.</p>
+          <p><b>Corrigiu depois da tag?</b>Criem <code>semana-01-v2</code> e atualizem a ficha.</p>
+        </div>
+      </div>`,
+    notas: {
+      fala: [
+        "O ponto que mais confunde: o código não vai no pull request. Vai o link. O produto mora no repositório de cada um porque vai continuar evoluindo.",
+        "A tag congela o que vai ser avaliado. Eles podem continuar mexendo no repositório sem mudar a entrega.",
+        "O fork do repositório da turma é feito uma vez só e serve para todos os desafios.",
+        "Para quem nunca usou Git: o enunciado tem os comandos. Podem pedir ajuda à IA, mas precisam entender cada comando que rodam."
+      ],
+      perguntar: ["Por que vocês acham que o código não vai direto para o repositório da turma?"],
+      observar: ["Quem nunca usou fork ou tag. Ofereça pista durante a semana, sem fazer por eles."],
+      transicao: "E na sexta que vem, o que acontece?"
+    } },
+
+  { b: 7, min: 1, titulo: "Na sexta que vem",
+    html: `
+      <h2 class="s-title">Na sexta que vem.</h2>
+      <div class="s-body">
+        <div class="defesa">
+          <div data-step="1"><span class="n">1</span><h4>Demo rápida</h4><p>Um ou dois cenários rodando. Eu escolho uma regra e vocês mostram onde ela está no código.</p></div>
+          <div data-step="2"><span class="n">2</span><h4>Mudança surpresa</h4><p>Uma regra nova. Antes de abrir o código: o que muda no modelo? Em quais camadas?</p></div>
+          <div data-step="3"><span class="n">3</span><h4>Alteração ao vivo</h4><p>Conforme o caso, pequena e às vezes sem IA.</p></div>
+        </div>
+        <div class="prazo" data-step="4"><p><b>Prazo</b>PR aberto até quinta, 23h59</p><p><b>Enunciado completo</b>${REPO_TURMA}</p></div>
+      </div>
+      <p class="s-foot">Se vocês entendem o próprio modelo, a defesa é tranquila. Ela existe para isso.</p>`,
+    notas: {
+      fala: [
+        "É o slide “E se algo mudar?” virando avaliação. Quem fez o modelo de verdade prevê a mudança sem abrir o código.",
+        "Repita o critério do curso: funcionar não é suficiente.",
+        "Se der tempo, abra o repositório da turma e mostre o enunciado e o modelo da ficha."
+      ],
+      perguntar: ["Dúvidas sobre o desafio?"],
+      observar: ["Dúvidas que se repetem viram uma issue fixa no repositório da turma ou um ajuste no enunciado."],
+      transicao: "Encerrar a aula."
     } }
 ];
 
 Aula.definir({
   numero: 1,
   titulo: "Aprender a abstrair",
-  subtitulo: "Parte 1: modelo mental",
-  fim: "Fim da parte 1.",
+  subtitulo: "Modelo mental e Desafio 01",
+  fim: "Fim da aula. Bom desafio!",
   blocos: BLOCOS,
   slides: SLIDES
 });
