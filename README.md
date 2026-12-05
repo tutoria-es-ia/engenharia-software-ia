@@ -22,13 +22,18 @@ O repositório segue a mesma ideia que a Aula 01 ensina: cada camada tem uma res
 │   ├── catalogo.js        lista de aulas da página inicial
 │   ├── modelo/            aula em branco para copiar
 │   ├── 00-boas-vindas/    aula zero: motivação, formato e expectativas
-│   └── 01-aprender-a-abstrair/
-│       ├── index.html     casca padrão (igual em todas as aulas)
-│       └── conteudo.js    blocos, slides e roteiro
+│   ├── 01-aprender-a-abstrair/
+│   │   ├── index.html     casca padrão (igual em todas as aulas)
+│   │   ├── conteudo.js    blocos, slides e roteiro
+│   │   └── estilos.css    visual que só esta aula usa
+│   └── 02-do-problema-ao-produto/   rascunho
 ├── ferramentas/
+│   ├── verificar.js       confere roteiro, revelações e tempo antes da aula
 │   └── empacotar.js       gera um .html único por aula
+├── docs/                  avaliação de cada aula dada e lições aprendidas
 ├── AGENTS.md              contexto para agentes de IA (decisões e convenções)
 ├── CLAUDE.md              só importa o AGENTS.md, para o Claude Code
+├── ROADMAP.md             ideias para próximas aulas e turmas
 └── index.html             página inicial com a lista de aulas
 ```
 
@@ -91,6 +96,25 @@ O `conteudo.js` da Aula 01 tem exemplo de todos os componentes. Cada slide é um
 
 Cada `{ mostrar }` corresponde a um `data-step`, na mesma ordem. A pausa para dúvidas entra sozinha no fim de cada bloco; para desligar num bloco, use `{ nome: "Abertura", pausa: false }`.
 
+### Animações
+
+Use quando o movimento explica algo (o tempo passando, uma coisa mudando de lugar, um antes e depois), nunca como enfeite.
+
+- **Revelar não precisa ser aparecer.** O motor só põe a classe `.on` nos elementos com `data-step` já alcançados. No `estilos.css` da aula, desfaça o padrão (`opacity: 1; transform: none`) e dê outro estilo ao `.on`: sublinhar, virar um cartão, encher uma célula. Exemplos na Aula 02 (`.sub`, `.vira-in`, `.cel i`).
+- **Mudar de lugar:** um elemento com `data-para="id"` e `data-no-passo="N"` sai de onde está e desliza para dentro do elemento com aquele `id` no passo N; voltando com `←`, ele volta. No destino, os elementos ficam na ordem do HTML. O passo N conta como um clique (um `{ mostrar }` no roteiro) e vai de 1 ao maior `data-step` do slide.
+
+```html
+<div class="pilha">
+  <div data-para="agora" data-no-passo="1">Total por loja</div>
+  <div data-para="depois" data-no-passo="2">Gráficos</div>
+</div>
+<div id="agora"><h4>Agora</h4></div>
+<div id="depois"><h4>Depois</h4></div>
+<span data-step="2"></span>  <!-- algum data-step precisa chegar ao último passo -->
+```
+
+Com “reduzir movimento” ligado no sistema, nada desliza: os elementos só trocam de lugar.
+
 ### Verificar antes de apresentar
 
 ```bash
@@ -98,7 +122,7 @@ node ferramentas/verificar.js        # todas as aulas
 node ferramentas/verificar.js 01     # só a Aula 01
 ```
 
-Falha se um slide não tiver roteiro, se o número de `{ mostrar }` não bater com as revelações do slide, ou se uma pergunta não tiver resposta. Avisa quando um bullet passa de 6 palavras. No fim mostra os minutos de cada bloco.
+Falha se um slide não tiver roteiro, se o número de `{ mostrar }` não bater com as revelações do slide, se uma pergunta não tiver resposta, ou se um `data-para` não tiver destino ou cair num passo que o slide não tem. Avisa quando um bullet passa de 6 palavras. No fim mostra os minutos de cada bloco.
 
 A capa usa `capa: { titulo, lead, extra, rotulo }` no lugar de `html` e já sai com o logo e o nome do curso do tema. `rotulo` troca o texto do topo (padrão: "curso — aula N de 8").
 
@@ -112,7 +136,7 @@ A capa usa `capa: { titulo, lead, extra, rotulo }` no lugar de `html` e já sai 
 - `C.camadas(lista, { passos })`: camadas empilhadas (ex.: Tela, Regras, Dados), cada uma com o que faz e o que não faz.
 - `C.mudancas(lista, dica)`: botões de "e se mudar?" que destacam o que muda. Funciona com a matriz, as camadas e as peças do fluxo (qualquer elemento com `data-cell`). O slide precisa ter `mudancas: lista`.
 
-As classes de layout disponíveis (`qlist`, `cols4`, `io`, `nest`, `tree`, `prompts`, `check`, `callout`, `ev`, `mit` e outras) estão em `core/slides.css`, cada grupo com um comentário.
+As classes de layout disponíveis (`qlist`, `cols4`, `io`, `nest`, `tree`, `prompts`, `check`, `callout`, `ev`, `mit` e outras) estão em `core/slides.css`, cada grupo com um comentário. O bloco do desafio, que toda aula tem no fim, também está lá: `entregas`, `rn` (regras numeradas), `poc-ex` com a tabela `rastro`, `entrega`, `faq`, `defesa` e `prazo`.
 
 ### Estilos de uma aula só
 
