@@ -337,7 +337,7 @@ const SLIDES = [
     html: `
       <h2 class="s-title">Antes de pedir algo à IA.</h2>
       <div class="s-body"><ol class="check" style="grid-template-rows:repeat(3,auto)">
-        <li>O que estamos resolvendo? <small>em uma frase</small></li>
+        <li>O que estamos resolvendo?</li>
         <li>Quais são as entradas?</li>
         <li>Quais são as saídas?</li>
         <li>Quais são as regras? <small>numeradas</small></li>
@@ -354,13 +354,13 @@ const SLIDES = [
   /* ---------------- Bloco 6: Desafio 01 ---------------- */
   { b: 5, min: 2, titulo: "O cardápio",
     html: `
-      <h2 class="s-title" style="margin-bottom:14px">Escolham um pedido. Ele vira o seu produto.</h2>
+      <h2 class="s-title" style="margin-bottom:18px">Escolham um pedido.</h2>
       <div class="s-body"><div class="pedidos">
         ${PEDIDOS.map(p => `<div class="pedido"><h4>${p.nome}</h4><p>“${p.txt}”</p></div>`).join("")}
         <div class="pedido proprio"><h4>Seja o seu próprio cliente</h4><p>Escreva o seu pedido em até três frases e abra uma issue no repositório da turma. Precisa ter regras que mudam, mais de um tipo de usuário e dados para guardar.</p></div>
-      </div></div>
-      <p class="s-foot">Os pedidos são incompletos de propósito, como a frase do racha.</p>`,
+      </div></div>`,
     roteiro: [
+      "Ele vira o seu produto",
       "Tema evolui até a semana 8",
       "Ler um pedido em voz alta",
       "Incompletos de propósito",
