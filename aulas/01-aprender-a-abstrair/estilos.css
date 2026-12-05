@@ -1,11 +1,9 @@
 /* =====================================================================
-   Estilos só da Aula 01. Hoje, todos do bloco "Desafio 01".
+   Estilos só da Aula 01: o cardápio do Desafio 01 e o bloco “E a IA nisso?”.
+   Os estilos do bloco do desafio que todas as aulas usam (entregas, tabela
+   de rastreio, como entregar, defesa) ficam em core/slides.css.
    Usa apenas variáveis do tema.
    ===================================================================== */
-
-/* código e pseudocódigo */
-.slide code, .slide pre { font-family: var(--font-mono); }
-.slide code { font-size: .88em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
 
 /* cardápio de pedidos */
 .pedidos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -14,58 +12,6 @@
 .pedido p { font-size: 19px; line-height: 1.4; margin: 0; color: var(--text-2); }
 .pedido.proprio { border: 2px dashed var(--primary); background: var(--surface); }
 .pedido.proprio h4 { color: var(--primary-strong); }
-
-/* as cinco entregas */
-.entregas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-.entregas > div { border-radius: 14px; padding: 16px 16px 14px; background: var(--surface-2); border: 1px solid var(--line); }
-.entregas .n { font: 700 22px var(--font-mark); color: var(--primary); }
-.entregas h4 { font-size: 21px; line-height: 1.2; margin: 4px 0 10px; }
-.entregas .q { font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--primary-strong); margin: 0 0 10px; }
-.entregas .d { font-size: 19px; line-height: 1.4; color: var(--text-2); margin: 0; }
-
-/* regras numeradas (R1, R2...) */
-.rn { list-style: none; margin: 0; padding: 0; }
-.rn li { font-size: 22px; line-height: 1.35; padding: 9px 0; border-top: 1px solid var(--line); display: flex; gap: 12px; align-items: baseline; }
-.rn li:first-child { border-top: 0; }
-.rn b, .rastro td b { font: 700 22px var(--font-mark); color: var(--rule); flex: none; }
-
-/* PoC exata e tabela de regras */
-.poc-ex { display: grid; grid-template-columns: .9fr 1.3fr; gap: 28px; align-items: center; }
-.nm p { font-size: 24px; line-height: 1.35; margin: 0 0 16px; }
-.nm p b { color: var(--primary-strong); }
-.nm p.ia { font-size: 22px; padding: 12px 16px; border-radius: 0 12px 12px 0; background: var(--hit-soft); border-left: 5px solid var(--hit); margin: 0; }
-.rastro { width: 100%; border-collapse: collapse; }
-.rastro th { text-align: left; font-size: 18px; font-weight: 700; color: var(--text-2); padding: 0 12px 8px; border-bottom: 2px solid var(--line); }
-.rastro td { font-size: 21px; line-height: 1.35; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.rastro td:last-child { white-space: nowrap; font-weight: 600; }
-.rastro code { font-size: 19px; }
-
-/* etiqueta de caso de borda */
-.k.borda { background: var(--hit-soft); color: var(--hit); }
-
-/* como entregar */
-.entrega { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; align-items: stretch; }
-.et { border-radius: 14px; padding: 16px 18px; background: var(--surface-2); border: 1px solid var(--line); }
-.et .onde { display: inline-block; font: 700 17px var(--font-mark); color: var(--primary-strong); background: var(--primary-soft); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
-.et h4 { font-size: 22px; margin: 0 0 8px; }
-.et p { font-size: 20px; line-height: 1.4; margin: 0; color: var(--text-2); }
-.et code { white-space: nowrap; }
-.et.alvo { border: 2px solid var(--primary); background: var(--surface); }
-.entrega .seta { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.entrega .seta span { font-size: 18px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
-.faq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
-.faq p { margin: 0; font-size: 20px; line-height: 1.4; padding: 12px 16px; border-radius: 12px; border: 1px dashed var(--text-3); }
-.faq b { display: block; }
-
-/* defesa */
-.defesa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.defesa > div { border-radius: 14px; padding: 18px 20px; background: var(--surface-2); border: 1px solid var(--line); }
-.defesa .n { font: 700 28px var(--font-mark); color: var(--primary); }
-.defesa h4 { font-size: 24px; margin: 4px 0 8px; }
-.defesa p { font-size: 22px; line-height: 1.4; margin: 0; color: var(--text-2); }
-.prazo { display: flex; gap: 48px; margin-top: 22px; padding: 16px 24px; border-radius: 14px; background: var(--primary); color: var(--on-primary); }
-.prazo p { margin: 0; font-size: 24px; font-weight: 700; }
-.prazo b { display: block; font: 600 19px var(--font-mark); opacity: .85; }
 
 /* =====================================================================
    Bloco "E a IA nisso?": os dois pedidos rodando lado a lado
