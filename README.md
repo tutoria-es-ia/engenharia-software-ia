@@ -107,6 +107,7 @@ A capa usa `capa: { titulo, lead, extra, rotulo }` no lugar de `html` e já sai 
 - `C.fluxo(pecas)`: peças em sequência, cada uma com responsabilidade, entrada e saída.
 - `C.matriz({ colunas, linhas, celulas, vazio }, { passos: true })`: tabela colunas × linhas (ex.: peças × camadas).
 - `C.trilha(itens, { passos, destaque, colunas })`: cartões numerados em sequência, como as oito semanas do curso.
+- `C.abstracoes(itens, { passos, texto, destaque })`: as três abstrações do curso lado a lado (a caixa, o fluxo, as camadas), cada uma com um desenho pequeno, a pergunta que responde e uma descrição ou exemplo.
 - `C.camadas(lista, { passos })`: camadas empilhadas (ex.: Tela, Regras, Dados), cada uma com o que faz e o que não faz.
 - `C.mudancas(lista, dica)`: botões de "e se mudar?" que destacam o que muda. Funciona com a matriz, as camadas e as peças do fluxo (qualquer elemento com `data-cell`). O slide precisa ter `mudancas: lista`.
 

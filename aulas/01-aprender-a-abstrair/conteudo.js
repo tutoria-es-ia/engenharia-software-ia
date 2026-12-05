@@ -28,8 +28,9 @@ const C = Componentes;
 const BLOCOS = [
   { nome: "Abertura", pausa: false },
   { nome: "Abstrair" },
-  { nome: "Entradas, regras, saídas" },
-  { nome: "Peças e camadas" },
+  { nome: "Abstração 1: a caixa" },
+  { nome: "Abstração 2: o fluxo" },
+  { nome: "Abstração 3: as camadas" },
   { nome: "E a IA nisso?" },
   { nome: "Desafio 01" }
 ];
@@ -64,6 +65,20 @@ const REGRAS_RACHA = [
   ["R2", "A taxa incide sobre o consumo de cada um"],
   ["R3", "O centavo que sobra fica com quem pagou"],
   ["R4", "A soma de tudo bate com a conta"]
+];
+
+/* As três abstrações da aula. q = a pergunta que cada uma responde.
+   d aparece no slide de apresentação; ex, no resumo antes de pedir à IA. */
+const ABSTRACOES = [
+  { tipo: "caixa",   nome: "A caixa",    q: "O que o sistema faz?",
+    d: "O que entra, as regras e o que sai.",
+    ex: "Itens, consumo e taxa entram. R1 a R4. Sai quem paga quem." },
+  { tipo: "fluxo",   nome: "O fluxo",    q: "Quem faz cada passo, em que ordem?",
+    d: "Abrindo a caixa: caixas menores, cada uma passando a saída para a próxima.",
+    ex: "Comanda, Consumo, Cálculo, Acerto. E o Cálculo se abre em R1, R2 e R3." },
+  { tipo: "camadas", nome: "As camadas", q: "De que tipo é cada coisa?",
+    d: "Tela, regras e dados separados, para mudar um sem quebrar o outro.",
+    ex: "A Tela mostra, as Regras calculam, os Dados guardam." }
 ];
 
 /* Peças do fluxo: em que ordem as coisas acontecem */
@@ -164,10 +179,28 @@ const SLIDES = [
       "Planta baixa ignora o rejunte"
     ] },
 
-  /* ---------------- Bloco 3: Entradas, regras, saídas ---------------- */
+  { b: 1, min: 2, titulo: "Três abstrações",
+    html: `
+      <h2 class="s-title" style="margin-bottom:22px">Três abstrações que um engenheiro sempre usa.</h2>
+      <div class="s-body">${C.abstracoes(ABSTRACOES, { passos: true })}</div>
+      <p class="s-foot" data-step="4">Mesmo problema, três perguntas diferentes. Hoje vamos usar as três no racha.</p>`,
+    roteiro: [
+      "Servem para qualquer problema",
+      { mostrar: "A caixa" },
+      "O que o sistema faz",
+      { mostrar: "O fluxo" },
+      "Abre a caixa: peças em ordem",
+      { mostrar: "As camadas" },
+      "Separa por tipo de coisa",
+      { mostrar: "Três perguntas" },
+      "Hoje: as três no racha",
+      "Cada uma vira um bloco"
+    ] },
+
+  /* ---------------- Bloco 3: Abstração 1, a caixa ---------------- */
   { b: 2, min: 2, titulo: "Todo sistema cabe nessa caixa",
     html: `
-      <h2 class="s-title">Todo sistema cabe nessa caixa.</h2>
+      <h2 class="s-title">O que o sistema faz?</h2>
       <div class="s-body"><div class="io">
         <div class="io-end in" data-step="1"><h4>Entradas</h4><p>O que chega. Dados, pedidos, eventos.</p></div>
         <div class="arrow-r" data-step="1" aria-hidden="true"></div>
@@ -175,9 +208,10 @@ const SLIDES = [
         <div class="arrow-r" data-step="3" aria-hidden="true"></div>
         <div class="io-end out" data-step="3"><h4>Saídas</h4><p>O que sai, e para quem.</p></div>
       </div></div>
-      <p class="s-foot">Essas cores vão aparecer na aula inteira.</p>`,
+      <p class="s-foot">Todo sistema cabe nessa caixa. Essas cores aparecem na aula inteira.</p>`,
     roteiro: [
-      "O modelo mental da aula",
+      "Abstração 1: a caixa",
+      "Todo sistema cabe nela",
       { mostrar: "Entradas" },
       "O que chega ao sistema",
       { mostrar: "Regras" },
@@ -248,34 +282,49 @@ const SLIDES = [
       { mostrar: "Regras numeradas" },
       "Numerar: dá para apontar depois",
       "R3 resolve o centavo",
-      { pergunta: "Para que serve a R4?", resposta: "Pegar erro: as partes somadas têm que dar a conta." }
+      { pergunta: "Para que serve a R4?", resposta: "Pegar erro: as partes somadas têm que dar a conta." },
+      "Essa é a caixa do racha"
     ] },
 
-  /* ---------------- Bloco 4: Peças e camadas ---------------- */
-  { b: 3, min: 3, titulo: "Quatro peças, um fluxo",
+  /* ---------------- Blocos 4 e 5: Abstrações 2 e 3, o fluxo e as camadas ---------------- */
+  { b: 3, min: 4, titulo: "Abrindo a caixa",
     html: `
-      <h2 class="s-title">Quatro peças, um fluxo.</h2>
-      <div class="s-body">${C.fluxo(PECAS)}</div>
-      <p class="s-foot" data-step="1">A saída de uma peça é a entrada da próxima. E cada peça é outra caixa.</p>`,
+      <h2 class="s-title" style="max-width:none;margin-bottom:28px">Quem faz cada passo, em que ordem?</h2>
+      <div class="s-body">
+        <div class="nest" style="margin-top:12px">
+          <div class="nest-name">Racha da conta</div>
+          <div class="nest-io"><span class="k in sm">conta, consumo, taxa</span><span class="k out sm">quem paga quem</span></div>
+          <div data-step="1">${C.fluxo(PECAS)}</div>
+        </div>
+        <p class="s-foot" data-step="2" style="margin-top:14px">A saída de uma peça é a entrada da próxima. Isso é um fluxo.</p>
+        <div class="callout info" data-step="3" style="margin-top:10px"><b>Caixas dentro de caixas:</b> abrindo o Cálculo, aparecem R1, R2 e R3.</div>
+      </div>`,
     roteiro: [
-      "Uma responsabilidade por peça",
-      "Cabe numa frase, sem “e também”",
+      "Abstração 2: muda a pergunta",
+      "Agora: quem faz, em que ordem?",
+      "Caixa fechada: só entra e sai",
+      { mostrar: "Abrir a caixa" },
+      "Dentro, quatro caixas menores",
+      "Uma responsabilidade cada",
       { pergunta: "Onde mora a regra dos 10%?", resposta: "No Cálculo. Só ele aplica a taxa." },
       { mostrar: "Saída vira entrada" },
-      "Peças só trocam entrada e saída",
-      "Cada peça é outra caixa",
+      "Isso é um fluxo",
+      { mostrar: "Abrir o Cálculo" },
+      "Caixas dentro de caixas",
+      "Lá dentro: R1, R2, R3",
       "Abre só a que interessa"
     ] },
 
-  { b: 3, min: 5, titulo: "Tela, Regras, Dados", mudancas: MUDANCAS,
+  { b: 4, min: 4, titulo: "Tela, Regras, Dados", mudancas: MUDANCAS,
     html: `
-      <h2 class="s-title" style="margin-bottom:18px">Outro corte: três camadas.</h2>
+      <h2 class="s-title" style="margin-bottom:18px">De que tipo é cada coisa?</h2>
       <div class="s-body">
         ${C.camadas(CAMADAS, { passos: true })}
         <div data-step="4">${C.mudancas(MUDANCAS, "Escolha uma mudança. Antes de clicar, a turma prevê o que muda.")}</div>
       </div>`,
     roteiro: [
-      "Corta por tipo, não ordem",
+      "Abstração 3: muda a pergunta",
+      "Fluxo: ordem. Camadas: tipo.",
       { mostrar: "Tela" },
       "Mostra e recebe. Não calcula.",
       { mostrar: "Regras" },
@@ -287,11 +336,12 @@ const SLIDES = [
       { pergunta: "Vira bot de WhatsApp. O que muda?", resposta: "Só a Tela. As regras continuam iguais." },
       { pergunta: "Aniversariante não paga. O que muda?", resposta: "A regra. A Tela ganha um campo e os Dados guardam quem é." },
       { pergunta: "E se a taxa virar 13%?", resposta: "Nada. É só um valor de entrada." },
+      { pergunta: "Fluxo e camadas: qual a diferença?", resposta: "Fluxo é a ordem dos passos. Camadas é o tipo de cada coisa." },
       "Nomes técnicos: semana 3"
     ] },
 
-  /* ---------------- Bloco 5: E a IA nisso? ---------------- */
-  { b: 4, min: 4, titulo: "Mesmo app, dois pedidos",
+  /* ---------------- Bloco 6: E a IA nisso? ---------------- */
+  { b: 5, min: 4, titulo: "Mesmo app, dois pedidos",
     html: `
       <h2 class="s-title" style="max-width:none;margin-bottom:12px">Mesmo app, dois pedidos.</h2>
       <div class="s-body"><div class="ao-vivo">
@@ -311,7 +361,7 @@ const SLIDES = [
       "Clicar fora do app para navegar"
     ] },
 
-  { b: 4, min: 2, titulo: "Quebrar em partes",
+  { b: 5, min: 2, titulo: "Quebrar em partes",
     html: `
       <h2 class="s-title">Quebrar em partes mais que dobra o acerto.</h2>
       <div class="s-body">
@@ -333,26 +383,24 @@ const SLIDES = [
       "Ressalva: estudo pequeno, 19 pessoas"
     ] },
 
-  { b: 4, min: 2, titulo: "Antes de pedir à IA",
+  { b: 5, min: 2, titulo: "Antes de pedir à IA",
     html: `
-      <h2 class="s-title">Antes de pedir algo à IA.</h2>
-      <div class="s-body"><ol class="check" style="grid-template-rows:repeat(3,auto)">
-        <li>O que estamos resolvendo?</li>
-        <li>Quais são as entradas?</li>
-        <li>Quais são as saídas?</li>
-        <li>Quais são as regras? <small>numeradas</small></li>
-        <li>O que podemos ignorar agora?</li>
-        <li>E se…? <small>prever um caso novo</small></li>
-      </ol></div>`,
+      <h2 class="s-title" style="margin-bottom:22px">Antes de pedir à IA, responda as três.</h2>
+      <div class="s-body">
+        ${C.abstracoes(ABSTRACOES, { texto: "ex" })}
+        <div class="callout info" data-step="1" style="margin-top:20px"><b>E sempre:</b> o que podemos ignorar agora? E se…?</div>
+      </div>`,
     roteiro: [
-      "A aula inteira em seis perguntas",
+      "As três, aplicadas ao racha",
       "Pode pedir ajuda à IA",
       "Mas você lê e decide",
-      { pergunta: "Qual dessas vocês costumam pular?", resposta: "Quase sempre o “e se…?”: ninguém testa o caso novo." }
+      { mostrar: "E sempre" },
+      "Ignorar agora; prever o caso novo",
+      { pergunta: "Qual dessas vocês pulariam?", resposta: "Quase sempre fluxo e camadas: a IA decide sozinha." }
     ] },
 
-  /* ---------------- Bloco 6: Desafio 01 ---------------- */
-  { b: 5, min: 2, titulo: "O cardápio",
+  /* ---------------- Bloco 7: Desafio 01 ---------------- */
+  { b: 6, min: 2, titulo: "O cardápio",
     html: `
       <h2 class="s-title" style="margin-bottom:18px">Escolham um pedido.</h2>
       <div class="s-body"><div class="pedidos">
@@ -369,7 +417,7 @@ const SLIDES = [
       "Não revelar o que falta"
     ] },
 
-  { b: 5, min: 2, titulo: "O que entregar",
+  { b: 6, min: 2, titulo: "O que entregar",
     html: `
       <h2 class="s-title">Cinco peças, cada uma responde uma pergunta.</h2>
       <div class="s-body"><div class="entregas">
@@ -378,9 +426,9 @@ const SLIDES = [
       <p class="s-foot">Exemplos de cada peça, com o racha, no enunciado: ${REPO_TURMA}</p>`,
     roteiro: [
       { mostrar: "Modelo do problema" },
-      "O que fizemos hoje, escrito",
+      "Caixa e fluxo, escritos",
       { mostrar: "Mapa de camadas" },
-      "Tela, Regras, Dados: hipótese",
+      "Camadas: uma hipótese",
       { mostrar: "Prova de conceito" },
       "Só as regras, no terminal",
       { mostrar: "Cenários" },
@@ -390,7 +438,7 @@ const SLIDES = [
       { pergunta: "Qual faz sentido sem as outras?", resposta: "Nenhuma: PoC sem modelo não tem o que provar." }
     ] },
 
-  { b: 5, min: 3, titulo: "PoC: exatamente o modelo",
+  { b: 6, min: 3, titulo: "PoC: exatamente o modelo",
     html: `
       <h2 class="s-title" style="margin-bottom:14px">A PoC cobre exatamente o modelo.</h2>
       <div class="s-body">
@@ -424,7 +472,7 @@ const SLIDES = [
       { pergunta: "A IA pôs desconto para quem pagou. E aí?", resposta: "Ou vira decisão no modelo, ou sai do código." }
     ] },
 
-  { b: 5, min: 2, titulo: "Como entregar",
+  { b: 6, min: 2, titulo: "Como entregar",
     html: `
       <h2 class="s-title" style="margin-bottom:14px">O código fica com vocês. Para cá vem o link.</h2>
       <div class="s-body">
@@ -453,7 +501,7 @@ const SLIDES = [
       { pergunta: "Por que o código não vem pra cá?", resposta: "Porque o produto é de vocês e continua evoluindo." }
     ] },
 
-  { b: 5, min: 1, titulo: "Na sexta que vem",
+  { b: 6, min: 1, titulo: "Na sexta que vem",
     html: `
       <h2 class="s-title">Na sexta que vem.</h2>
       <div class="s-body">

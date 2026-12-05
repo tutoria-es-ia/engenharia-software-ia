@@ -60,6 +60,28 @@
     </div>
     <p class="verdict empty" id="verdict" aria-live="polite">${dica}</p>`;
 
+  /* As três abstrações do curso, lado a lado: a caixa, o fluxo e as camadas.
+     itens: [{ tipo: "caixa" | "fluxo" | "camadas", nome, q, d, ex }]
+       q = a pergunta que a abstração responde; d = descrição; ex = exemplo
+     opcoes.passos: revela um cartão por vez (data-step)
+     opcoes.texto: "d" (padrão) ou "ex", qual linha mostrar abaixo da pergunta
+     opcoes.destaque: tipo do cartão a destacar
+     O desenho pequeno de cada cartão vem do tipo; as palavras vêm do conteúdo. */
+  const MINI = {
+    caixa: `<span class="k in sm">entra</span><span class="arrow-r"></span><span class="k rule sm">regras</span><span class="arrow-r"></span><span class="k out sm">sai</span>`,
+    fluxo: `<i></i><span class="arrow-r"></span><i></i><span class="arrow-r"></span><i></i><span class="arrow-r"></span><i></i>`,
+    camadas: `<b class="L-1"></b><b class="L-2"></b><b class="L-3"></b>`
+  };
+  C.abstracoes = (itens, opcoes = {}) =>
+    `<div class="abs">${itens.map((it, i) =>
+      `<div class="abs-card${it.tipo === opcoes.destaque ? " on" : ""}"${opcoes.passos ? ` data-step="${i + 1}"` : ""}>
+        <span class="abs-n">${i + 1} de ${itens.length}</span>
+        <div class="abs-mini ${it.tipo}" aria-hidden="true">${MINI[it.tipo] || ""}</div>
+        <h4>${it.nome}</h4>
+        <p class="q">${it.q}</p>
+        <p class="d">${opcoes.texto === "ex" ? it.ex : it.d}</p>
+      </div>`).join("")}</div>`;
+
   /* Trilha do curso: cartões numerados em sequência (ex.: as 8 semanas).
      itens: [{ n, titulo, sub }]
      opcoes.passos: revela um cartão por vez (data-step)

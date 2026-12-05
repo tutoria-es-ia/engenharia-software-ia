@@ -63,14 +63,15 @@ Foi dada junto com a Aula 01 em 04/12/2026. As duas juntas dão uns 65 min; em t
 
 ## Estado da Aula 01 (Aprender a abstrair)
 
-Reescrita em 05/12/2026, depois da primeira aula dada (avaliação em `docs/avaliacao-aula-01.md`). **17 slides, cerca de 41 min**: Abertura (2), Abstrair (3), Entradas, regras, saídas (10), Peças e camadas (8), E a IA nisso? (8), Desafio 01 (10). Usa `estilos.css` próprio.
+Reescrita em 05/12/2026, depois da primeira aula dada (avaliação em `docs/avaliacao-aula-01.md`). **18 slides, cerca de 43 min**: Abertura (2), Abstrair (5), Abstração 1: a caixa (10), Abstração 2: o fluxo (4), Abstração 3: as camadas (4), E a IA nisso? (8), Desafio 01 (10). Usa `estilos.css` próprio.
 
 Decisões já tomadas com o autor:
-- Um conceito central: **entradas, regras, saídas**. Um exemplo do começo ao fim: **rachar a conta do bar**.
+- O fio da aula: **três abstrações que um engenheiro sempre usa**, cada uma com a sua pergunta. A caixa (o que o sistema faz?), o fluxo (quem faz cada passo, em que ordem?) e as camadas (de que tipo é cada coisa?). Um slide apresenta as três logo depois do metrô; cada uma vira um bloco, com a pergunta como título do slide; o resumo antes de pedir à IA volta às três (`C.abstracoes`). Na primeira aula, a passagem da caixa para o fluxo e para as camadas ficou confusa porque não havia esse anúncio.
+- Um exemplo do começo ao fim: **rachar a conta do bar**.
+- **Caixas dentro de caixas** é a ponte da caixa para o fluxo: abrir a caixa do racha mostra quatro peças (Comanda, Consumo, Cálculo, Acerto) em que a saída de uma é a entrada da próxima; abrir o Cálculo mostra R1, R2 e R3 (as mesmas funções da tabela da PoC).
 - O metrô termina na definição: abstrair é escolher o que ignorar.
 - “A frase é uma abstração. O que ela ignorou?” liga elicitação a abstração: abstração boa ignora por decisão, não por acaso. Técnicas de requisitos ficam para a semana 2.
 - Regras do racha numeradas **R1 a R4**, as mesmas usadas no desafio. R3 resolve o centavo.
-- Peças (Comanda, Consumo, Cálculo, Acerto) num slide só; “cada peça é outra caixa” é só um bullet.
 - Camadas (Tela, Regras, Dados) num slide só, com quatro mudanças interativas sobre as **três camadas** (nada de matriz de 12 células, que confundiu na primeira aula). Nomes técnicos ficam para a semana 3.
 - **Experimento ao vivo:** os dois apps gerados por IA (pedido vago e pedido decomposto) ficam em `aulas/01-aprender-a-abstrair/experimento/` e aparecem lado a lado. O teste do centavo (3 pessoas, R$ 100, 10%) dá R$ 36,68/36,66/36,66 no vago e 36,66 para quem pagou e 36,67 para os outros no decomposto. O `dist/` empacotado não leva os apps: use o site ou o servidor local.
 - Um único dado: 38% → 83% (Kumar et al., Microsoft, ASE 2025). Os outros estudos e o caso Replit saíram; podem voltar na semana 4.
