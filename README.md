@@ -27,7 +27,8 @@ O repositório segue a mesma ideia que a Aula 01 ensina: cada camada tem uma res
 │       └── conteudo.js    blocos, slides e roteiro
 ├── ferramentas/
 │   └── empacotar.js       gera um .html único por aula
-├── CLAUDE.md              contexto para o Claude Code (decisões e convenções)
+├── AGENTS.md              contexto para agentes de IA (decisões e convenções)
+├── CLAUDE.md              só importa o AGENTS.md, para o Claude Code
 └── index.html             página inicial com a lista de aulas
 ```
 
