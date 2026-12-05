@@ -1,0 +1,51 @@
+# Roadmap
+
+Ideias para as próximas aulas e turmas, para não esquecer quando chegar a hora. Nada aqui está decidido para a turma piloto, a não ser o que estiver marcado como **em teste**.
+
+## Em teste: aulas orientadas a problema (a partir da Aula 02)
+
+Cada aula parte de **um ou dois problemas reais do dia a dia de quem desenvolve**, de preferência vividos pelo tutor, e os conceitos da semana entram como as ferramentas que resolvem esses problemas. O foco são as coisas que um dev júnior leva tempo para pegar e que os cursos costumam ensinar mal, porque ensinam o conceito sem o problema.
+
+- O tema da semana continua mandando, mas um problema que valha muito a pena pode puxar a aula para perto dele.
+- Os problemas aparecem logo na abertura, ligados à pergunta norteadora, e cada um vira um bloco (“Problema 1 de 2”).
+- Um caso do começo ao fim, que nunca é um tema do cardápio do desafio.
+- Se funcionar na Aula 02, as próximas seguem a mesma pegada. Avaliar pela transcrição, como na Aula 01.
+
+**Aula 02 (rascunho):** “Fiz o que pediram. Não era isso.” e “Três semanas e nada para mostrar.”, no caso das padarias da Márcia.
+
+### Problemas candidatos por semana
+
+Rascunho para trocar por casos vividos. Cada um ainda precisa caber em 30 minutos.
+
+| Semana | Problema | O que a aula ensina com ele |
+|---|---|---|
+| 2 (alternativas) | “Só mais uma coisinha.” | Escopo: dizer “depois” com motivo, sem dizer “não” (hoje é a mudança surpresa da defesa) |
+| 2 (alternativas) | “Quanto tempo leva?” | Estimar fatiando até cada fatia caber numa semana |
+| 3 | “Cliquei e não aconteceu nada.” | Seguir uma ação da tela à API e ao banco para achar onde quebrou |
+| 4 | “O agente mexeu em 40 arquivos e eu não sei o que mudou.” | Contexto, plano antes do código, tarefa pequena, revisão do diff |
+| 5 | “Mexi aqui e quebrou lá.” | Responsabilidades, dependências, Git como rede de segurança |
+| 6 | “O bug que voltou.” | Reproduzir, corrigir e escrever o teste que pega a volta |
+| 7 | “No meu computador funciona.” | Ambiente, configuração, logs |
+| 8 | “Um requisito novo num sistema que não é seu.” | Ler antes de mudar, preservar o que existe, defender a decisão |
+
+## Para depois: sugestões do Augusto (turma piloto, dezembro de 2026)
+
+O Augusto trouxe duas ideias para estruturar **futuras linhas de mentoria**, e não como mudança para esta turma.
+
+### 1. Mentoria organizada em torno de um problema concreto
+
+Escolher um objetivo grande e ajustar as lições a ele:
+- criar um produto (é o que a turma piloto já faz, com o portfólio);
+- participar de competições de software;
+- contribuir com open source.
+
+### 2. Open source como objetivo final
+
+Depois da semana 8, escolher um projeto open source e começar a contribuir, aprendendo no caminho a preparar o ambiente e a entender o repositório.
+
+**Quando retomar, pensar em:**
+- Como escolher o projeto: linguagem que o aluno já usa, comunidade ativa, issues marcadas para quem está começando, um guia de contribuição.
+- O que as 8 semanas já preparam: ler código dos outros (semana 5), rodar o projeto do zero (semana 7), mudar um sistema que não é seu (semana 8).
+- O que falta ensinar: ler um repositório grande sem se perder, conversar numa issue, receber revisão de quem não te conhece, seguir as regras do projeto.
+- Formato possível: uma semana 9 opcional, ou uma linha de mentoria própria com o mesmo ritmo (sexta, desafio, defesa).
+- Pode virar um dos objetivos da ideia 1, em vez de uma trilha separada.

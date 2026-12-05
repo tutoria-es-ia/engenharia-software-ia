@@ -96,7 +96,8 @@ function render(i, toEnd) {
   const steps = [...slideEl.querySelectorAll("[data-step]")].map(e => +e.dataset.step);
   state.maxStep = steps.length ? Math.max(...steps) : 0;
   state.step = toEnd ? state.maxStep : 0;
-  applySteps();
+  prepararMovimentos();
+  applySteps(false);
   renderNotes();
   renderTimeline();
   $("#count").textContent = `${state.i + 1} / ${SLIDES.length}`;
@@ -105,9 +106,45 @@ function render(i, toEnd) {
   updateTimer();
 }
 
-function applySteps() {
+function applySteps(animar = true) {
   slideEl.querySelectorAll("[data-step]").forEach(e => e.classList.toggle("on", +e.dataset.step <= state.step));
+  aplicarMovimentos(animar);
   marcarRoteiro();
+}
+
+/* ---------- movimento ----------
+   Um elemento com data-para="id" e data-no-passo="N" muda de lugar no passo N:
+   sai de onde está no HTML e vai para dentro do elemento com aquele id,
+   deslizando até a posição nova. Voltando o passo (←), ele volta.
+   No destino, os elementos ficam na ordem em que aparecem no HTML.
+   N vai de 1 ao maior data-step do slide, e conta como um clique do
+   roteiro (um { mostrar } como qualquer outro). */
+function prepararMovimentos() {
+  state.movers = [...slideEl.querySelectorAll("[data-para]")].map((el, i) => {
+    const origem = document.createComment("origem");
+    el.before(origem);
+    return { el, i, origem, passo: +el.dataset.noPasso, destino: slideEl.querySelector("#" + el.dataset.para) };
+  }).filter(m => m.destino);
+}
+function aplicarMovimentos(animar) {
+  const ms = state.movers || [];
+  if (!ms.length) return;
+  const antes = ms.map(m => m.el.getBoundingClientRect());
+  ms.forEach(m => {
+    if (state.step >= m.passo) m.destino.appendChild(m.el);
+    else m.origem.after(m.el);
+  });
+  ms.filter(m => m.el.parentNode === m.destino).sort((a, b) => a.i - b.i).forEach(m => m.destino.appendChild(m.el));
+  if (!animar || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const escala = slideEl.getBoundingClientRect().width / 1280 || 1;
+  let ordem = 0;
+  ms.forEach((m, k) => {
+    const d = m.el.getBoundingClientRect();
+    const dx = (antes[k].left - d.left) / escala, dy = (antes[k].top - d.top) / escala;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    m.el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }],
+      { duration: 600, easing: "cubic-bezier(.2, .7, .2, 1)", delay: 70 * ordem++, fill: "backwards" });
+  });
 }
 
 function next() {

@@ -10,6 +10,7 @@
      - slide sem roteiro, ou ainda no formato antigo (notas)
      - número de { mostrar } diferente do número de revelações (data-step)
      - pergunta sem resposta ideal
+     - movimento (data-para) sem destino ou num passo além do último data-step
    Avisos:
      - bullet com mais de 6 palavras
    No fim, mostra os minutos de cada bloco e o total.
@@ -49,6 +50,13 @@ for (const pasta of pastas) {
     const maxPasso = passos.length ? Math.max(...passos) : 0;
     const mostrar = s.roteiro.filter(it => it && typeof it === "object" && "mostrar" in it).length;
     if (mostrar !== maxPasso) { console.log(`${onde}: ERRO ${maxPasso} revelações no slide e ${mostrar} "mostrar" no roteiro`); erros++; }
+    /* movimentos (data-para + data-no-passo): o destino existe e o passo vai de 1 ao maior data-step */
+    [...html.matchAll(/<[^>]*\bdata-para="[^"]+"[^>]*>/g)].forEach(([tag]) => {
+      const alvo = /data-para="([^"]+)"/.exec(tag)[1];
+      const n = +((/data-no-passo="(\d+)"/.exec(tag) || [])[1] || 0);
+      if (!new RegExp(`id="${alvo}"`).test(html)) { console.log(`${onde}: ERRO data-para="${alvo}" sem elemento com esse id`); erros++; }
+      if (n < 1 || n > maxPasso) { console.log(`${onde}: ERRO data-para="${alvo}" no passo ${n}; o slide vai de 1 a ${maxPasso}`); erros++; }
+    });
     s.roteiro.forEach(it => {
       if (typeof it === "string" && palavras(it) > LIMITE) { console.log(`${onde}: aviso, ${palavras(it)} palavras: “${it}”`); avisos++; }
       if (it && it.pergunta && !it.resposta) { console.log(`${onde}: ERRO pergunta sem resposta: “${it.pergunta}”`); erros++; }
