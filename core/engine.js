@@ -107,14 +107,7 @@ function render(i, toEnd) {
 
 function applySteps() {
   slideEl.querySelectorAll("[data-step]").forEach(e => e.classList.toggle("on", +e.dataset.step <= state.step));
-  const box = notesTarget()?.querySelector(".n-steps");
-  if (box) box.textContent = stepText();
-}
-function stepText() {
-  if (!state.maxStep) return "";
-  return state.step < state.maxStep
-    ? `Revelação ${state.step} de ${state.maxStep}. Avance (→) para mostrar o próximo item.`
-    : "Tudo revelado. Avance (→) para o próximo slide.";
+  marcarRoteiro();
 }
 
 function next() {
@@ -126,25 +119,83 @@ function prev() {
   else if (state.i > 0) render(state.i - 1, true);
 }
 
-function esc(t) { return t; }
+/* ---------- roteiro ----------
+   s.roteiro é uma lista na ordem em que a aula acontece:
+     "texto"                        bullet curto (até 6 palavras)
+     { mostrar: "Saídas" }          próximo clique (→) revela esta parte do slide
+     { pergunta: "...", resposta: "..." }   pergunta à turma, com a resposta ideal
+   Cada { mostrar } abre um grupo novo, ligado ao data-step de mesmo número.
+   No fim do último slide de cada bloco entra uma pausa para dúvidas
+   (desligue com pausa: false no bloco). */
+function gruposDoRoteiro(roteiro) {
+  const gs = [{ passo: 0, mostrar: null, itens: [] }];
+  (roteiro || []).forEach(it => {
+    if (it && typeof it === "object" && "mostrar" in it) gs.push({ passo: gs.length, mostrar: it.mostrar, itens: [] });
+    else gs[gs.length - 1].itens.push(it);
+  });
+  return gs;
+}
+function htmlItens(itens) {
+  let out = "", lista = [];
+  const fecha = () => { if (lista.length) { out += `<ul class="r-lista">${lista.join("")}</ul>`; lista = []; } };
+  itens.forEach(it => {
+    if (typeof it === "string") lista.push(`<li>${it}</li>`);
+    else if (it && it.pergunta) {
+      fecha();
+      out += `<div class="r-perg"><span class="l">Pergunte</span><p class="q">${it.pergunta}</p>${it.resposta ? `<p class="r"><span>Resposta ideal</span>${it.resposta}</p>` : ""}</div>`;
+    }
+  });
+  fecha();
+  return out;
+}
 function renderNotes() {
-  const s = SLIDES[state.i], n = s.notas || {};
+  const s = SLIDES[state.i];
   const nxt = SLIDES[state.i + 1];
-  const list = (arr) => arr.map(x => `<li>${x}</li>`).join("");
+  const fimDoBloco = !nxt || nxt.b !== s.b;
+  const pausa = fimDoBloco && BLOCOS[s.b].pausa !== false;
+  const gs = gruposDoRoteiro(s.roteiro);
   const popBtn = popOpen() ? "" : `<button class="btn n-pop" id="popBtn" type="button" title="Fecha a lateral e abre o roteiro numa janela separada">Abrir em outra janela ↗</button>`;
+  const fim = startMin[state.i] + s.min;
   const html = `
     ${popBtn}<p class="n-block">Bloco ${s.b + 1} de ${BLOCOS.length}: ${BLOCOS[s.b].nome}</p>
     <h3 class="n-title">${s.titulo}</h3>
-    <p class="n-meta">${s.min} min neste slide. Planejado até aqui: ${startMin[state.i]} de ${TOTAL} min.</p>
-    ${state.maxStep ? `<div class="n-steps">${stepText()}</div>` : ""}
-    ${n.fala && n.fala.length ? `<div class="n-sec"><h4>Conduza</h4>${n.fala.map(p => `<p>${p}</p>`).join("")}</div>` : ""}
-    ${n.perguntar && n.perguntar.length ? `<div class="n-sec ask"><h4>Pergunte à turma</h4><ul>${list(n.perguntar)}</ul></div>` : ""}
-    ${n.observar && n.observar.length ? `<div class="n-sec watch"><h4>Observe</h4><ul>${list(n.observar)}</ul></div>` : ""}
-    ${n.transicao ? `<div class="n-sec"><h4>Transição</h4><p>${n.transicao}</p></div>` : ""}
+    <p class="n-meta">${s.min} min · até ${fim} de ${TOTAL} min</p>
+    ${gs.map(g => (g.mostrar === null && !g.itens.length) ? "" : `
+      <section class="r-grupo" data-passo="${g.passo}">
+        ${g.mostrar !== null ? `<p class="r-mostrar"><kbd>→</kbd>Mostrar: <b>${g.mostrar}</b></p>` : ""}
+        ${htmlItens(g.itens)}
+      </section>`).join("")}
+    ${pausa ? `<p class="r-pausa"><b>Pausa</b>Dúvidas sobre “${BLOCOS[s.b].nome}”?</p>` : ""}
     ${nxt ? `<p class="n-next">Próximo: <strong>${nxt.titulo}</strong></p>` : `<p class="n-next">${AULA.fim || "Fim."}</p>`}`;
   const t = notesTarget();
   if (t) t.innerHTML = html;
+  marcarRoteiro();
   if (popOpen()) updatePopBar();
+}
+/* destaca no roteiro o grupo do passo atual e o próximo clique */
+function marcarRoteiro() {
+  const t = notesTarget();
+  if (!t) return;
+  let atual = null;
+  t.querySelectorAll(".r-grupo").forEach(g => {
+    const p = +g.dataset.passo;
+    g.classList.toggle("feito", p < state.step);
+    g.classList.toggle("atual", p === state.step);
+    g.classList.toggle("prox", p === state.step + 1);
+    if (p === state.step) atual = g;
+  });
+  rolarPara(atual);
+}
+function rolarPara(el) {
+  if (!el) return;
+  const doc = el.ownerDocument, w = doc.defaultView, box = el.closest(".notes");
+  const r = el.getBoundingClientRect();
+  if (box && getComputedStyle(box).overflowY !== "visible" && box.scrollHeight > box.clientHeight + 4) {
+    const b = box.getBoundingClientRect();
+    if (r.top < b.top + 8 || r.bottom > b.bottom - 8) box.scrollTop += r.top - b.top - 96;
+  } else if (doc !== document && (r.top < 70 || r.bottom > w.innerHeight)) {
+    w.scrollBy(0, r.top - 110);
+  }
 }
 
 function renderTimeline() {
@@ -172,7 +223,8 @@ function fit() {
 }
 new ResizeObserver(fit).observe(stage);
 
-/* interativo: mudanças (matriz fluxo × camadas) */
+/* interativo: mudanças. Funciona com qualquer elemento que tenha data-cell
+   (células da matriz, camadas, peças do fluxo) e com cabeçalhos .mx-head. */
 slideEl.addEventListener("click", (e) => {
   const b = e.target.closest("[data-mud]");
   if (!b) return;
@@ -181,7 +233,7 @@ slideEl.addEventListener("click", (e) => {
   const m = lista[+b.dataset.mud];
   const gone = m.gone || [];
   slideEl.querySelectorAll("[data-mud]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-  slideEl.querySelectorAll(".mx-head, .mx-cell").forEach(c => {
+  slideEl.querySelectorAll(".mx-head, [data-cell]").forEach(c => {
     c.classList.remove("hit", "newin", "gone");
     c.querySelector(".tag")?.remove();
     const id = c.dataset.cell, col = c.dataset.col;

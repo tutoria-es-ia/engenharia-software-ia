@@ -13,11 +13,22 @@
     `<div class="cadeia" aria-hidden="true">${itens.map(([t, tipo], i) =>
       `${i ? '<span class="arrow-r"></span>' : ""}<span class="k ${tipo || "rule"}">${t}</span>`).join("")}</div>`;
 
+  /* Camadas empilhadas, cada uma com o que faz e o que não faz.
+     lista: [{ id, nome, cor, faz, nao }]   cor: 1, 2 ou 3 (--layer-N do tema)
+     opcoes.passos: revela uma camada por vez (data-step)
+     Cada camada tem data-cell="id", então funciona com C.mudancas. */
+  C.camadas = (lista, opcoes = {}) =>
+    `<div class="layers">${lista.map((c, i) =>
+      `<div class="layer L-${c.cor || i + 1}" data-cell="${c.id}"${opcoes.passos ? ` data-step="${i + 1}"` : ""}>
+        <h4>${c.nome}</h4><p class="faz">${c.faz}</p><p class="nao">${c.nao || ""}</p>
+      </div>`).join("")}</div>`;
+
   /* Fluxo de peças: cada uma com responsabilidade, entrada e saída.
-     pecas: [{ id, nome, faz, entra, sai }] */
+     pecas: [{ id, nome, faz, entra, sai }]
+     Cada peça tem data-cell="id", então funciona com C.mudancas. */
   C.fluxo = (pecas) =>
     `<div class="flow">${pecas.map((p, i) => `${i ? '<div class="arrow-r" aria-hidden="true"></div>' : ""}
-      <div class="piece" data-piece="${p.id}">
+      <div class="piece" data-piece="${p.id}" data-cell="${p.id}">
         <div class="piece-name">${p.nome}</div>
         <div class="piece-does">${p.faz}</div>
         <div class="piece-io"><span class="lbl">entra</span><span class="k in sm">${p.entra}</span><span class="lbl">sai</span><span class="k out sm">${p.sai}</span></div>

@@ -36,7 +36,8 @@ Regras que decorrem disso:
 
 - Slide de 1280×720, escalado. Uma ideia por slide. Título curto (`s-title`), no máximo duas linhas.
 - Revelação passo a passo com `data-step="1"`, `"2"`... Use para fazer a turma prever antes de ver.
-- Todo slide tem `notas` com `fala`, `perguntar`, `observar` e `transicao`. O roteiro é para o tutor: direto, prático, no imperativo.
+- Todo slide tem `roteiro`: uma lista, na ordem da aula, de bullets (`"texto"`), chamadas de revelação (`{ mostrar: "X" }`) e perguntas (`{ pergunta, resposta }`). O roteiro **guia**, não manda: bullets de **até 6 palavras**, nunca parágrafos. Cada `{ mostrar }` corresponde a um `data-step`, na ordem. Toda pergunta tem **resposta ideal**. A pausa para dúvidas no fim de cada bloco é automática.
+- **Tamanho:** até 30 min de conteúdo e até 10 de desafio por aula (da semana 2 em diante, a primeira meia hora é a defesa). Um conceito central e um exemplo do começo ao fim. O que o desafio da semana não usa sai da aula. Todo termo novo é definido no slide em que aparece. Veja `docs/avaliacao-aula-01.md`: a primeira aula teve material para mais de 2 h e não terminou.
 - `min` é o tempo sugerido. O total aparece no mapa (`M`).
 - Texto visível usa aspas tipográficas “ ” e apóstrofo ’. Aspas retas só em código.
 - Sem emoji nos slides.
@@ -47,6 +48,7 @@ Regras que decorrem disso:
 
 ```bash
 python3 -m http.server 8000      # abra http://localhost:8000
+node ferramentas/verificar.js     # roteiro, revelações, perguntas e tempo de cada bloco
 node --check core/engine.js core/componentes.js aulas/*/conteudo.js
 node ferramentas/empacotar.js --todas   # gera dist/, que não vai para o Git
 ```
@@ -57,25 +59,24 @@ Confira visualmente, em claro e escuro, se nenhum slide estoura a área de 720 p
 
 Aula curta (15 slides, cerca de 24 min) baseada no texto do autor "Tutoria para a galera nova: Engenharia de Software com IA" (PDF na pasta do Drive). Blocos: Abertura, Por que engenharia, O que me move, Como vamos aprender, O que espero, Fechamento. Tom leve e bem-humorado, com as piadas do autor (Armagedom, Craudinho, calculadora cor neon, O Senhor dos Anéis). Os seis motivos sérios apontam para a semana em que cada um é estudado. Usa `estilos.css` próprio e o componente `C.trilha` para as oito semanas.
 
-Sobreposição com a Aula 01: as quatro perguntas de "funcionar não é suficiente" aparecem nas duas. Se a Aula 00 for dada antes, a abertura da Aula 01 pode ser encurtada.
+Foi dada junto com a Aula 01 em 04/12/2026. As duas juntas dão uns 65 min; em turmas novas, vale encurtar a Aula 00 ou separar os encontros.
 
 ## Estado da Aula 01 (Aprender a abstrair)
 
-Blocos: Abertura, O que é abstrair, O modelo mental, Ao vivo (rachar a conta do bar), Camadas, E a IA nisso?, Fechamento, Desafio 01. São 39 slides, com cerca de 103 min: 79 min de conteúdo e 24 min do bloco do desafio. Usa `estilos.css` próprio, hoje só com visuais do bloco do desafio.
+Reescrita em 05/12/2026, depois da primeira aula dada (avaliação em `docs/avaliacao-aula-01.md`). **17 slides, cerca de 41 min**: Abertura (2), Abstrair (3), Entradas, regras, saídas (10), Peças e camadas (8), E a IA nisso? (8), Desafio 01 (10). Usa `estilos.css` próprio.
 
 Decisões já tomadas com o autor:
-- O exemplo central é "rachar a conta do bar", com as peças Comanda, Consumo, Cálculo e Acerto.
-- O bloco de camadas entra como intuição (Tela, Regras, Dados). MVC é citado só de passagem; o tema volta na semana 3 (frontend, backend, banco) e na semana 5 (organização de código).
-- O slide "A frase é uma abstração. O que ela ignorou?" liga elicitação a abstração: abstração boa ignora por decisão, não por acaso. As técnicas de requisitos ficam para a semana 2.
-- O bloco de IA mostra o que acontece quando a IA infere (por fora: entradas, regras e saídas; por dentro: peças e camadas), com dados de Stack Overflow 2025, Kumar et al. (Microsoft, ASE 2025), He et al. (CMU, MSR 2026), Faros 2026, METR 2025 e o caso Replit/SaaStr (jul/2025). Depois vêm as práticas de mitigação.
-- **Experimento ao vivo** no bloco de IA: os dois pedidos do slide “A decomposição é o que você entrega para a IA” foram mandados de verdade para dois agentes, numa tentativa só e sem outro contexto. Os apps gerados ficam em `aulas/01-aprender-a-abstrair/experimento/` (`sem-modelo/` e `com-modelo/`) e aparecem em iframes lado a lado, seguidos de “Quem decidiu as regras?” (o que cada agente decidiu e o teste do centavo rodado nos dois: R$ 36,68/36,66/36,66 no vago; 36,66 para quem pagou e 36,67 para os outros no decomposto). O `dist/` empacotado não leva esses apps: para apresentar com eles, use o site ou o servidor local.
-- **Bloco Desafio 01** (12 slides): o produto nas 8 semanas, o cardápio de pedidos, as cinco entregas (modelo, mapa de camadas, PoC, cenários, diário de construção), um slide por ponto ambíguo e a defesa. Os exemplos são todos do racha: regras R1 a R4 (as mesmas do slide “Entradas, saídas e regras”), cenários C1 a C3 (C2 é o centavo), uma tabela regra → código → cenários e uma entrada de diário em que a IA arredonda para cima e o modelo guia a correção.
-- O centro do desafio é a PoC cobrir **exatamente** o modelo, nem menos, nem mais, e o diário mostrar como o modelo guiou a construção.
-- **Refatoração** entra no bloco do desafio (“por dentro muda, por fora não”), ligada à linguagem livre e aos cenários como rede de proteção. Volta na semana 5.
+- Um conceito central: **entradas, regras, saídas**. Um exemplo do começo ao fim: **rachar a conta do bar**.
+- O metrô termina na definição: abstrair é escolher o que ignorar.
+- “A frase é uma abstração. O que ela ignorou?” liga elicitação a abstração: abstração boa ignora por decisão, não por acaso. Técnicas de requisitos ficam para a semana 2.
+- Regras do racha numeradas **R1 a R4**, as mesmas usadas no desafio. R3 resolve o centavo.
+- Peças (Comanda, Consumo, Cálculo, Acerto) num slide só; “cada peça é outra caixa” é só um bullet.
+- Camadas (Tela, Regras, Dados) num slide só, com quatro mudanças interativas sobre as **três camadas** (nada de matriz de 12 células, que confundiu na primeira aula). Nomes técnicos ficam para a semana 3.
+- **Experimento ao vivo:** os dois apps gerados por IA (pedido vago e pedido decomposto) ficam em `aulas/01-aprender-a-abstrair/experimento/` e aparecem lado a lado. O teste do centavo (3 pessoas, R$ 100, 10%) dá R$ 36,68/36,66/36,66 no vago e 36,66 para quem pagou e 36,67 para os outros no decomposto. O `dist/` empacotado não leva os apps: use o site ou o servidor local.
+- Um único dado: 38% → 83% (Kumar et al., Microsoft, ASE 2025). Os outros estudos e o caso Replit saíram; podem voltar na semana 4.
+- **Bloco Desafio 01** em 5 slides: cardápio, cinco entregas, PoC exatamente o modelo (tabela regra → código → cenários), como entregar, sexta que vem. Os detalhes de cada entrega (modelo, mapa, terminal, cenários, diário, refatorar) estão no enunciado da turma-piloto.
 
 Em aberto:
-- O bloco do desafio pode virar uma parte 2, apresentada separada, se a aula ficar longa demais.
-- A meta original era cerca de 62 min. Cortes sugeridos: juntar "O que continua sendo seu" com "Como reduzir a inferência"; encurtar a abertura e o metrô; levar o METR só para o roteiro.
 - Talvez trocar Tela/Regras/Dados pelos termos técnicos (apresentação, negócio, persistência).
 
 ## Fluxo de trabalho

@@ -4,34 +4,43 @@
    abaixo e adicione a aula em aulas/catalogo.js.
 
    Cada slide tem:
-     b       índice do bloco (em BLOCOS)
-     min     minutos sugeridos
-     titulo  nome no mapa e no roteiro
-     html    o slide (usa as classes de core/slides.css)
-     notas   { fala: [], perguntar: [], observar: [], transicao: "" }
+     b        índice do bloco (em BLOCOS)
+     min      minutos sugeridos
+     titulo   nome no mapa e no roteiro
+     html     o slide (usa as classes de core/slides.css)
+     roteiro  lista, na ordem da aula:
+                "bullet de até 6 palavras"
+                { mostrar: "o que o próximo clique revela" }
+                { pergunta: "...", resposta: "resposta ideal" }
    Opcionais:
      capa      { titulo, lead, extra } gera a capa com a marca do tema
      mudancas  lista usada pelo componente C.mudancas (slide interativo)
 
    Elementos com data-step="1", "2"... aparecem um de cada vez (→).
-   Veja aulas/01-aprender-a-abstrair/conteudo.js para exemplos de todos
-   os componentes.
+   Cada { mostrar } do roteiro corresponde a um data-step, na ordem.
+   No fim de cada bloco o roteiro mostra uma pausa para dúvidas
+   (desligue com pausa: false no bloco).
+
+   Antes de apresentar: node ferramentas/verificar.js
+   Exemplos de todos os componentes: aulas/01-aprender-a-abstrair/conteudo.js
    ===================================================================== */
 (function () {
 const C = Componentes;
 
 const BLOCOS = [
-  { nome: "Abertura" },
+  { nome: "Abertura", pausa: false },
   { nome: "Desenvolvimento" },
   { nome: "Fechamento" }
 ];
 
 const SLIDES = [
-  { b: 0, min: 2, titulo: "Capa",
+  { b: 0, min: 1, titulo: "Capa",
     capa: { titulo: "Título<br>da aula", lead: "Uma frase que resume a aula." },
-    notas: { fala: ["O que dizer na abertura."], perguntar: [], observar: [], transicao: "" } },
+    roteiro: [
+      "Objetivo da aula em poucas palavras"
+    ] },
 
-  { b: 1, min: 5, titulo: "Uma ideia por slide",
+  { b: 1, min: 4, titulo: "Uma ideia por slide",
     html: `
       <h2 class="s-title">Uma ideia por slide.</h2>
       <p class="s-lead">Frase de apoio, curta.</p>
@@ -39,21 +48,26 @@ const SLIDES = [
         <div data-step="1">Primeiro ponto<small>detalhe</small></div>
         <div data-step="2">Segundo ponto<small>detalhe</small></div>
       </div></div>`,
-    notas: {
-      fala: ["Como conduzir este slide."],
-      perguntar: ["Pergunta para a turma."],
-      observar: ["Sinal de entendimento a observar."],
-      transicao: "Frase para ir ao próximo slide."
-    } },
+    roteiro: [
+      "O que dizer ao abrir",
+      { pergunta: "Pergunta antes de revelar?", resposta: "A resposta que você espera ouvir." },
+      { mostrar: "Primeiro ponto" },
+      "Um lembrete curto",
+      { mostrar: "Segundo ponto" },
+      "Outro lembrete curto"
+    ] },
 
-  { b: 2, min: 3, titulo: "Fechamento",
+  { b: 2, min: 2, titulo: "Fechamento",
     html: `
       <h2 class="s-title">Antes de construir qualquer coisa.</h2>
       <div class="s-body"><ol class="check">
         <li>Primeira pergunta</li>
         <li>Segunda pergunta</li>
       </ol></div>`,
-    notas: { fala: [], perguntar: [], observar: [], transicao: "" } }
+    roteiro: [
+      "Resumo da aula",
+      "Ponte para o desafio"
+    ] }
 ];
 
 Aula.definir({

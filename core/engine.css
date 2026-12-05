@@ -66,15 +66,28 @@ button { font: inherit; color: inherit; }
 .notes { background: var(--surface); border-left: 1px solid var(--line); overflow: auto; padding: 20px 22px 40px; }
 .n-block { font: 600 13px var(--font-mark); color: var(--text-2); letter-spacing: .3px; margin: 0 0 4px; }
 .n-title { font-size: 20px; font-weight: 800; margin: 0 0 6px; line-height: 1.25; }
-.n-meta { font-size: 13px; color: var(--text-2); margin: 0 0 18px; }
-.n-sec { margin: 0 0 18px; }
-.n-sec h4 { font-size: 13px; font-weight: 700; margin: 0 0 6px; color: var(--primary-strong); }
-.n-sec p, .n-sec li { font-size: 14.5px; line-height: 1.55; margin: 0 0 6px; }
-.n-sec ul { margin: 0; padding-left: 18px; }
-.n-sec.ask li { list-style: none; margin-left: -18px; padding: 8px 10px; background: var(--primary-soft); border-radius: 8px; margin-bottom: 6px; }
-.n-sec.watch h4 { color: var(--out); }
-.n-steps { font-size: 13px; color: var(--text-2); background: var(--surface-2); border: 1px dashed var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 18px; }
-.n-next { font-size: 13px; color: var(--text-2); border-top: 1px solid var(--line); padding-top: 12px; }
+.n-meta { font-size: 13px; color: var(--text-2); margin: 0 0 14px; }
+.n-next { font-size: 13px; color: var(--text-2); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 14px; }
+
+/* roteiro em grupos: um por revelação do slide */
+.r-grupo { margin: 0 -10px 6px; padding: 8px 10px 4px; border-radius: 10px; border-left: 4px solid transparent; transition: background .2s, opacity .2s, border-color .2s; }
+.r-grupo.atual { background: var(--surface-2); border-left-color: var(--primary); }
+.r-grupo.feito { opacity: .42; }
+.r-mostrar { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.r-mostrar b { color: var(--primary-strong); font-weight: 700; }
+.r-mostrar kbd { font: 700 12px var(--font); min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); }
+.r-grupo.prox .r-mostrar { width: fit-content; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--primary); color: var(--on-primary); }
+.r-grupo.prox .r-mostrar b { color: var(--on-primary); }
+.r-grupo.prox .r-mostrar kbd { background: var(--on-primary); color: var(--primary); border-color: transparent; }
+.r-lista { margin: 0 0 6px; padding-left: 20px; }
+.r-lista li { font-size: 16px; line-height: 1.4; margin: 0 0 4px; }
+.r-perg { margin: 6px 0 10px; padding: 9px 12px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--out); }
+.r-perg .l { display: block; font-size: 12px; font-weight: 700; color: var(--out); margin-bottom: 2px; }
+.r-perg .q { margin: 0; font-size: 15.5px; font-weight: 700; line-height: 1.35; }
+.r-perg .r { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+.r-perg .r span { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 1px; }
+.r-pausa { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--resp-soft); border: 1px dashed var(--resp-line); color: var(--resp); font-size: 15px; font-weight: 600; }
+.r-pausa b { display: block; font-size: 12px; margin-bottom: 2px; }
 .n-next strong { color: var(--text); }
 
 /* ===== Mapa do roteiro ===== */

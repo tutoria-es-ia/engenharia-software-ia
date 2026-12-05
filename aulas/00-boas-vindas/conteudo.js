@@ -6,15 +6,15 @@
    com IA" (pasta do curso no Drive).
 
    Estilos próprios desta aula: estilos.css (nesta pasta).
-   Veja o README para a estrutura de cada slide.
+   Veja o README para a estrutura de cada slide e do roteiro.
    ===================================================================== */
 (function () {
 const C = Componentes;
 
 const BLOCOS = [
-  { nome: "Abertura" },
+  { nome: "Abertura", pausa: false },
   { nome: "Por que engenharia" },
-  { nome: "O que me move" },
+  { nome: "O que me move", pausa: false },
   { nome: "Como vamos aprender" },
   { nome: "O que espero" },
   { nome: "Fechamento" }
@@ -48,15 +48,11 @@ const SLIDES = [
       titulo: "Bem-vindos<br>à tutoria",
       lead: "Por que aprender engenharia de software quando um bot escreve o código?"
     },
-    notas: {
-      fala: [
-        "Boas-vindas rápidas. Se a turma ainda não se conhece, uma rodada curta: nome e o que já construiu (com ou sem IA).",
-        "Diga que esta aula é curta e sem conteúdo técnico: é para combinar o jogo e mostrar por que vale a pena jogar."
-      ],
-      perguntar: ["Quem aqui já construiu alguma coisa só conversando com uma IA?"],
-      observar: ["Quem já tem experiência com programação, quem já usa IA e quem está começando do zero. Isso ajuda a calibrar as próximas aulas."],
-      transicao: "Vamos começar pelo elefante na sala."
-    } },
+    roteiro: [
+      "Boas-vindas rápidas",
+      "Aula curta, sem técnica",
+      { pergunta: "Quem já construiu algo só com IA?", resposta: "Sem certa: serve para calibrar a turma." }
+    ] },
 
   { b: 0, min: 1, titulo: "O elefante na sala",
     html: `
@@ -65,15 +61,12 @@ const SLIDES = [
         <p class="quote">Hoje dá para construir um sistema inteiro conversando com um bot.</p>
       </div>
       <p class="s-foot" data-step="1">Empreendedores animados. Pessoas não técnicas empoderadas. E a gente?</p>`,
-    notas: {
-      fala: [
-        "Isso é verdade e não é ruim. Não vamos fingir que não é.",
-        "Lembre de quando fazer um botão aparecer ou sumir conforme o estado do usuário era um desafio empolgante. Hoje o bot faz em segundos."
-      ],
-      perguntar: [],
-      observar: [],
-      transicao: "Então vem a pergunta que todo mundo está fazendo."
-    } },
+    roteiro: [
+      "Ler a frase. É verdade.",
+      { mostrar: "E a gente?" },
+      "Botão que some era desafio",
+      "Hoje o bot faz"
+    ] },
 
   { b: 0, min: 2, titulo: "Então, por que ser engenheiro?",
     html: `
@@ -86,15 +79,16 @@ const SLIDES = [
         </div>
         <div class="callout info" data-step="4"><b>A pergunta melhor:</b> o que da engenharia de software continua importando quando os bots escrevem o código?</div>
       </div>`,
-    notas: {
-      fala: [
-        "Revele as dúvidas uma a uma, com humor. Vale admitir: “talvez eu esteja em negação, sou engenheiro formado; e quando vejo o CEO da Nvidia falando, tremo de medo e de raiva”.",
-        "Mude a pergunta. Não é “ainda precisamos de engenheiros?”, é “que conhecimento de engenharia faz diferença quando o código fica barato?”. O curso inteiro tenta responder isso."
-      ],
-      perguntar: ["Vocês acham que a profissão acaba? Por quê?"],
-      observar: ["Medo ou ceticismo sobre a carreira. Vale acolher: a dúvida é legítima, e o curso é uma resposta prática a ela."],
-      transicao: "Vou começar pelo motivo mais dramático."
-    } },
+    roteiro: [
+      { mostrar: "É realmente necessário?" },
+      "Com humor",
+      { mostrar: "Fim da linha?" },
+      "Tremo com o CEO da Nvidia",
+      { mostrar: "Vibe coders?" },
+      { mostrar: "A pergunta melhor" },
+      "O curso responde isso",
+      { pergunta: "Vocês acham que a profissão acaba?", resposta: "Sem certa: acolha o medo e mude a pergunta." }
+    ] },
 
   /* ---------------- Bloco 2: Por que engenharia ---------------- */
   { b: 1, min: 1, titulo: "Motivo nº 1: o Armagedom",
@@ -109,15 +103,14 @@ const SLIDES = [
         </div>
       </div>
       <p class="s-foot" data-step="4">Eu gostaria que esse fosse o motivo principal. Não é. Vamos aos sérios.</p>`,
-    notas: {
-      fala: [
-        "É uma piada, mas com um fundo de verdade: alguém precisa entender o sistema quando nada mais funciona. A semana 7 (saindo do localhost) mexe exatamente com logs e falhas reais.",
-        "Não se demore. O objetivo é quebrar o gelo."
-      ],
-      perguntar: [],
-      observar: [],
-      transicao: "Agora, falando sério: o que acontece quando você pede um produto para o bot?"
-    } },
+    roteiro: [
+      "Quebra-gelo, passar rápido",
+      { mostrar: "A bolha estoura" },
+      { mostrar: "Alguém abre os logs" },
+      "Semana 7: logs de verdade",
+      { mostrar: "Essa pessoa resolve" },
+      { mostrar: "Vamos aos sérios" }
+    ] },
 
   { b: 1, min: 2, titulo: "A PoC bonitinha",
     html: `
@@ -132,16 +125,18 @@ const SLIDES = [
         </div>
       </div>
       <p class="s-foot" data-step="4">Sem decidir o caminho, você queima horas e tokens refatorando porque, no começo, só queria uma calculadora cor neon.</p>`,
-    notas: {
-      fala: [
-        "PoC é prova de conceito: mostra que a ideia é possível. MVP é o produto mínimo viável (ou, para os não nerds, o craque do time).",
-        "O bot é ótimo para chegar na PoC. O que vem depois exige saber quebrar o problema em etapas e tomar decisões que não te prendam lá na frente.",
-        "Gancho: a semana 2 é inteira sobre esse “e agora?”."
-      ],
-      perguntar: ["Alguém já teve uma PoC que funcionava e travou na hora de evoluir?"],
-      observar: [],
-      transicao: "Esse é o primeiro dos motivos sérios. Tem mais."
-    } },
+    roteiro: [
+      "PoC: prova de conceito",
+      { mostrar: "PoC" },
+      "O bot chega aqui rápido",
+      { mostrar: "E agora? MVP" },
+      "MVP: produto mínimo viável",
+      { mostrar: "Produto que evolui" },
+      "Decidir o caminho evita refazer",
+      { mostrar: "Calculadora cor neon" },
+      "Semana 2 é esse “e agora?”",
+      { pergunta: "Já travou ao evoluir uma PoC?", resposta: "Sem certa: puxe histórias reais da turma." }
+    ] },
 
   { b: 1, min: 3, titulo: "Os motivos sérios",
     html: `
@@ -150,16 +145,22 @@ const SLIDES = [
         ${MOTIVOS.map((m, i) => `<div data-step="${i + 1}"><h4>${m.t}</h4><p>${m.d}</p><span class="sem">${m.s}</span></div>`).join("")}
       </div></div>
       <p class="s-foot" data-step="7">Não adianta ter o melhor bot do mundo se não sabemos organizar o trabalho que vamos delegar a ele.</p>`,
-    notas: {
-      fala: [
-        "Cada cartão é um motivo e diz em que semana do curso vamos trabalhar isso. É uma prévia do currículo sem chamar de currículo.",
-        "Testar: o agente escreve testes pensando só na tarefa dele. Quem decide se eles cobrem o que importa? E complexidade: dá para cobrar do bot algo que você não sabe que existe?",
-        "Adaptar: engenheiro de software é treinado a nunca se acomodar. E ainda assim a gente espreme até o último suco do antigo. O WordPress está vivo até hoje."
-      ],
-      perguntar: ["Qual desses vocês acham que mais falta para quem só usa IA?"],
-      observar: ["Quais motivos geram mais reação. Bom termômetro do que a turma já sentiu na pele."],
-      transicao: "Isso é o que justifica o curso. Agora, o que me move a dar ele."
-    } },
+    roteiro: [
+      { mostrar: "Enxergar o puzzle" },
+      "Semanas 1 e 2",
+      { mostrar: "Organizar o código" },
+      "Semanas 3 e 5",
+      { mostrar: "Preparar o terreno dos bots" },
+      "Semana 4: menos tokens",
+      { mostrar: "Testar de verdade" },
+      "Bot testa só a própria tarefa",
+      { mostrar: "Pensar logicamente" },
+      "Saber matar sessão perdida",
+      { mostrar: "Se adaptar às novidades" },
+      "WordPress vivo até hoje",
+      { mostrar: "Melhor bot não basta" },
+      { pergunta: "Qual mais falta para quem só usa IA?", resposta: "Sem certa: anote para calibrar as aulas." }
+    ] },
 
   /* ---------------- Bloco 3: O que me move ---------------- */
   { b: 2, min: 2, titulo: "O que me move",
@@ -170,15 +171,13 @@ const SLIDES = [
         <p class="s-lead vicio" data-step="1">Quando você entende como uma peça pequena se conecta com todo o resto, vicia.</p>
       </div>
       <p class="s-foot" data-step="2">Quero que vocês sintam isso, e não só vejam o bot fazendo.</p>`,
-    notas: {
-      fala: [
-        "Fale em primeira pessoa. Conte um momento em que a peça “encaixou” para você: um bug que finalmente fez sentido, um sistema que você passou a enxergar inteiro.",
-        "A ideia do puzzle volta na primeira aula: abstrair é exatamente enxergar as peças."
-      ],
-      perguntar: [],
-      observar: [],
-      transicao: "E isso aqui é um jeito novo de tentar passar esse vício adiante."
-    } },
+    roteiro: [
+      "Falar em primeira pessoa",
+      "Contar uma peça que encaixou",
+      { mostrar: "Vicia" },
+      { mostrar: "Sentir, não só ver" },
+      "Puzzle volta na Aula 01"
+    ] },
 
   { b: 2, min: 1, titulo: "Um experimento",
     html: `
@@ -188,15 +187,14 @@ const SLIDES = [
         <div data-step="2"><h4>Descobrir juntos</h4><p>O que funciona e o que não funciona vamos aprender no caminho.</p></div>
         <div data-step="3"><h4>Ajustar a rota</h4><p>Se algo não estiver funcionando, mudamos. Falem.</p></div>
       </div></div>`,
-    notas: {
-      fala: [
-        "Humildade sincera: é uma tentativa de ajudar conhecidos a virarem bons desenvolvedores, não um método pronto.",
-        "Peça feedback desde já. Vale combinar um canal (mensagem, conversa no fim da sexta)."
-      ],
-      perguntar: [],
-      observar: [],
-      transicao: "Então, como vai funcionar?"
-    } },
+    roteiro: [
+      "Humildade sincera",
+      { mostrar: "Usar o que temos" },
+      "Bots desde a semana 1",
+      { mostrar: "Descobrir juntos" },
+      { mostrar: "Ajustar a rota" },
+      "Combinar canal de feedback"
+    ] },
 
   /* ---------------- Bloco 4: Como vamos aprender ---------------- */
   { b: 3, min: 2, titulo: "Mudar a ordem",
@@ -214,16 +212,14 @@ const SLIDES = [
         </div>
       </div></div>
       <p class="s-foot" data-step="3">Não é deixar de aprender a programar. É usar os bots para mudar a ordem e o jeito de aprender.</p>`,
-    notas: {
-      fala: [
-        "Vale a pena aprender laços em Java? Sim! Só talvez não precise começar por aí.",
-        "Lógica e leitura de código vão acelerar o trabalho de vocês, e para ter autonomia esses fundamentos ficam cada vez mais importantes. Eles entram aos poucos, enquanto vocês produzem.",
-        "Se alguém já está fazendo curso por fora, ótimo: os dois caminhos se completam."
-      ],
-      perguntar: [],
-      observar: ["Quem fica inseguro por não saber programar ainda. Reforce que dá para começar assim."],
-      transicao: "O ritmo é sempre o mesmo."
-    } },
+    roteiro: [
+      { mostrar: "Caminho clássico" },
+      "Laços em Java valem, depois",
+      { mostrar: "Nosso caminho" },
+      "Construir, travar, estudar, entender",
+      { mostrar: "Não é largar programação" },
+      "Curso por fora complementa"
+    ] },
 
   { b: 3, min: 1, titulo: "O ritmo",
     html: `
@@ -238,31 +234,34 @@ const SLIDES = [
         </div>
         <p class="ritmo-total" data-step="4">8 aulas, 8 desafios e uma avaliação final. Sempre que der, os desafios constroem um mesmo produto.</p>
       </div>`,
-    notas: {
-      fala: [
-        "O desafio define o problema, os requisitos e os critérios de aceitação, mas não entrega o caminho. Vai ter bloqueio, e lidar com ele faz parte.",
-        "Eu dou pistas quando precisar, sem antecipar a resposta.",
-        "Na defesa pode vir uma pergunta ou uma pequena alteração nova, às vezes sem IA."
-      ],
-      perguntar: ["Sexta funciona para todo mundo?"],
-      observar: [],
-      transicao: "E é isso que vamos cobrir nas oito semanas."
-    } },
+    roteiro: [
+      { mostrar: "Aula na sexta" },
+      { mostrar: "Desafio na semana" },
+      "Problema e critérios, não caminho",
+      "Eu dou pista, não resposta",
+      { mostrar: "Entrega e defesa" },
+      "Às vezes sem IA",
+      { mostrar: "8 aulas, um produto" },
+      { pergunta: "Sexta funciona para todos?", resposta: "Combinar horário e criar o grupo da turma." }
+    ] },
 
   { b: 3, min: 2, titulo: "As oito semanas",
     html: `
       <h2 class="s-title" style="margin-bottom:20px">Oito semanas, um produto.</h2>
       <div class="s-body">${C.trilha(SEMANAS, { passos: true, destaque: 1 })}</div>`,
-    notas: {
-      fala: [
-        "Passe rápido, uma por clique. Não é para explicar cada uma, é para dar a sensação de jornada: da ideia ao sistema rodando de verdade.",
-        "Repare na ordem: primeiro entender o problema, depois o produto, depois o sistema, e só então os agentes. Organização, qualidade e deploy vêm quando já existe algo para organizar, testar e publicar.",
-        "A semana 8 fecha com uma demanda nova, quase sem ajuda. É o teste de autonomia."
-      ],
-      perguntar: ["Qual dessas semanas vocês estão mais curiosos para chegar?"],
-      observar: [],
-      transicao: "Com tudo isso, o que eu espero de vocês?"
-    } },
+    roteiro: [
+      "Passar rápido, um por clique",
+      { mostrar: "Aprender a abstrair" },
+      { mostrar: "Do problema ao produto" },
+      { mostrar: "Como um sistema funciona" },
+      { mostrar: "Desenvolvendo com agentes" },
+      { mostrar: "Organizando o software" },
+      { mostrar: "Qualidade e segurança" },
+      { mostrar: "Saindo do localhost" },
+      { mostrar: "Desenvolvendo autonomia" },
+      "Demanda nova, quase sem ajuda",
+      { pergunta: "Qual semana dá mais curiosidade?", resposta: "Sem certa: anote para usar de exemplo." }
+    ] },
 
   /* ---------------- Bloco 5: O que espero ---------------- */
   { b: 4, min: 2, titulo: "A regra do jogo",
@@ -276,15 +275,17 @@ const SLIDES = [
         <div data-step="4">Onde pode falhar<small>Que situação quebra a solução</small></div>
       </div></div>
       <p class="s-foot" data-step="5">E, de vez em quando, vamos desligar os bots para ver o que ficou na cabeça.</p>`,
-    notas: {
-      fala: [
-        "Esse é o critério central do curso: funcionar não é suficiente.",
-        "Desligar os bots não é castigo. É o jeito de vocês mesmos saberem o que aprenderam."
-      ],
-      perguntar: ["Das quatro, qual vocês acham mais difícil de responder sobre um código que a IA escreveu?"],
-      observar: [],
-      transicao: "Além da regra, tem a atitude."
-    } },
+    roteiro: [
+      "Critério central do curso",
+      { mostrar: "O que ela faz" },
+      { mostrar: "Por que funciona" },
+      { mostrar: "Como testar" },
+      { mostrar: "Onde pode falhar" },
+      "A mais difícil",
+      { mostrar: "Desligar os bots" },
+      "Não é castigo",
+      { pergunta: "Qual é a mais difícil sobre código da IA?", resposta: "Quase sempre “onde pode falhar”." }
+    ] },
 
   { b: 4, min: 2, titulo: "O que espero de vocês",
     html: `
@@ -297,16 +298,13 @@ const SLIDES = [
         <li>Saber quando parar uma sessão perdida com o bot</li>
         <li>Me dizer o que não está funcionando</li>
       </ol></div>`,
-    notas: {
-      fala: [
-        "Travar é esperado. O que conta é o que vocês fazem quando travam: pesquisar e tentar antes de pedir a resposta. Eu dou pistas, não soluções.",
-        "Defender decisões: na sexta, “o bot fez assim” não é resposta. “Escolhi assim porque…” é.",
-        "O último item é sério: o experimento depende do feedback de vocês."
-      ],
-      perguntar: [],
-      observar: [],
-      transicao: "E duas coisas que eu não vou ensinar, mas vocês deveriam buscar."
-    } },
+    roteiro: [
+      "Travar é esperado",
+      "Pesquisar antes de pedir resposta",
+      "“O bot fez assim” não vale",
+      "Sessão perdida: começar outra",
+      "Feedback na lata"
+    ] },
 
   { b: 4, min: 1, titulo: "Dever de casa para a vida",
     html: `
@@ -319,15 +317,13 @@ const SLIDES = [
           <p>Gosta de ler? Não? Aprenda a gostar. Os bots adoram ler e adoram nos fazer ler.</p>
           <p class="nota">Meta: processar um volume de O Senhor dos Anéis por dia.</p></div>
       </div></div>`,
-    notas: {
-      fala: [
-        "Tom leve. São habilidades que fazem diferença e que a tutoria não cobre diretamente.",
-        "Identificar problemas: assuma que você também está aprendendo. Convide a turma a trazer ideias."
-      ],
-      perguntar: ["Alguém tem uma indicação de livro? Vale anotar e compartilhar com a turma."],
-      observar: [],
-      transicao: "Para fechar: por onde a gente começa."
-    } },
+    roteiro: [
+      { mostrar: "Identificar problemas" },
+      "Não sou bom nisso",
+      { mostrar: "Ler" },
+      "Bots ganham fazendo a gente ler",
+      { pergunta: "Alguém tem indicação de livro?", resposta: "Anotar e compartilhar no grupo." }
+    ] },
 
   /* ---------------- Bloco 6: Fechamento ---------------- */
   { b: 5, min: 1, titulo: "Primeira parada: abstração",
@@ -340,15 +336,11 @@ const SLIDES = [
           <p><b>Para trazer</b>Dúvidas, medos e uma indicação de livro</p>
         </div>
       </div></div>`,
-    notas: {
-      fala: [
-        "Isso aqui foi eu tentando seduzir vocês a começar a primeira fase. Espero que tenha funcionado.",
-        "Combine o horário da próxima sexta e o canal de comunicação da turma."
-      ],
-      perguntar: ["Dúvidas sobre o formato?"],
-      observar: [],
-      transicao: "Fim. Até sexta."
-    } }
+    roteiro: [
+      "Tentei seduzir vocês",
+      "Pensar num problema do dia",
+      "Combinar horário e grupo"
+    ] }
 ];
 
 Aula.definir({

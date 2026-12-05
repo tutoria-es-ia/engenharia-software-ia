@@ -55,11 +55,19 @@ O repositório segue a mesma ideia que a Aula 01 ensina: cada camada tem uma res
 
 No topo do roteiro, **Abrir em outra janela** leva o roteiro para uma janela separada, que pode ficar em outra tela. As teclas funcionam nas duas janelas. Se nada abrir, libere pop-ups para a página.
 
+### Como ler o roteiro
+
+- **Bullets curtos** (até 6 palavras): lembretes para guiar a fala, não texto para ler.
+- **→ Mostrar: X** abre cada grupo e diz o que o próximo clique revela. O próximo clique aparece em destaque; o grupo atual fica marcado; os anteriores ficam apagados.
+- **Pergunte** aparece entre os grupos, no momento de fazer a pergunta, com a **resposta ideal** logo abaixo.
+- **Pausa** no fim de cada bloco: hora de perguntar se ficou alguma dúvida.
+
 ## Criar uma aula nova
 
 1. Copie a pasta `aulas/modelo` para `aulas/NN-nome-da-aula` (ex.: `aulas/02-requisitos`).
 2. Edite `conteudo.js`: número, título, blocos e slides. O `index.html` não precisa mudar.
 3. Adicione a aula em `aulas/catalogo.js`.
+4. Rode `node ferramentas/verificar.js` (veja abaixo).
 
 O `conteudo.js` da Aula 01 tem exemplo de todos os componentes. Cada slide é um objeto:
 
@@ -70,8 +78,26 @@ O `conteudo.js` da Aula 01 tem exemplo de todos os componentes. Cada slide é um
            <div data-step="1">Aparece no primeiro →</div>
            <div data-step="2">Aparece no segundo →</div>
          </div></div>`,
-  notas: { fala: ["..."], perguntar: ["..."], observar: ["..."], transicao: "..." } }
+  roteiro: [
+    "Bullet de até 6 palavras",
+    { pergunta: "Pergunta antes de revelar?", resposta: "O que você espera ouvir." },
+    { mostrar: "Primeiro item" },      // corresponde ao data-step="1"
+    "Lembrete sobre ele",
+    { mostrar: "Segundo item" },       // data-step="2"
+    "Outro lembrete"
+  ] }
 ```
+
+Cada `{ mostrar }` corresponde a um `data-step`, na mesma ordem. A pausa para dúvidas entra sozinha no fim de cada bloco; para desligar num bloco, use `{ nome: "Abertura", pausa: false }`.
+
+### Verificar antes de apresentar
+
+```bash
+node ferramentas/verificar.js        # todas as aulas
+node ferramentas/verificar.js 01     # só a Aula 01
+```
+
+Falha se um slide não tiver roteiro, se o número de `{ mostrar }` não bater com as revelações do slide, ou se uma pergunta não tiver resposta. Avisa quando um bullet passa de 6 palavras. No fim mostra os minutos de cada bloco.
 
 A capa usa `capa: { titulo, lead, extra, rotulo }` no lugar de `html` e já sai com o logo e o nome do curso do tema. `rotulo` troca o texto do topo (padrão: "curso — aula N de 8").
 
@@ -81,7 +107,8 @@ A capa usa `capa: { titulo, lead, extra, rotulo }` no lugar de `html` e já sai 
 - `C.fluxo(pecas)`: peças em sequência, cada uma com responsabilidade, entrada e saída.
 - `C.matriz({ colunas, linhas, celulas, vazio }, { passos: true })`: tabela colunas × linhas (ex.: peças × camadas).
 - `C.trilha(itens, { passos, destaque, colunas })`: cartões numerados em sequência, como as oito semanas do curso.
-- `C.mudancas(lista, dica)`: botões de "e se mudar?" que destacam células da matriz. O slide precisa ter `mudancas: lista`.
+- `C.camadas(lista, { passos })`: camadas empilhadas (ex.: Tela, Regras, Dados), cada uma com o que faz e o que não faz.
+- `C.mudancas(lista, dica)`: botões de "e se mudar?" que destacam o que muda. Funciona com a matriz, as camadas e as peças do fluxo (qualquer elemento com `data-cell`). O slide precisa ter `mudancas: lista`.
 
 As classes de layout disponíveis (`qlist`, `cols4`, `io`, `nest`, `tree`, `prompts`, `check`, `callout`, `ev`, `mit` e outras) estão em `core/slides.css`, cada grupo com um comentário.
 
