@@ -45,6 +45,8 @@ Regras que decorrem disso:
 - Sem emoji nos slides.
 - Código e pseudocódigo nos slides usam `var(--font-mono)`. Valores como “R$ 22,00” levam espaço inseparável (`R$&nbsp;22,00`) para não quebrar linha.
 - Dados e números citados em slide precisam de fonte (autor, instituição, ano) no próprio slide, e a nota do tutor deve trazer as ressalvas.
+- **Aula orientada a problema (em teste a partir da Aula 02):** a aula parte de um ou dois problemas reais do dia a dia de dev, de preferência vividos pelo autor, e os conceitos entram como ferramenta para resolvê-los. Os problemas são anunciados na abertura (lição 5) e cada um vira um bloco. Ideias e candidatos para as próximas semanas em `ROADMAP.md`.
+- **Animação com propósito:** pode, quando o movimento explica (tempo passando, algo mudando de lugar, antes e depois). Use `.on` com estilo próprio no `estilos.css` da aula ou `data-para` para mudar de lugar (README, seção Animações). Nada que só enfeite.
 
 ## Como verificar
 
@@ -82,6 +84,22 @@ Decisões já tomadas com o autor:
 Em aberto:
 - Talvez trocar Tela/Regras/Dados pelos termos técnicos (apresentação, negócio, persistência).
 
+## Estado da Aula 02 (Do problema ao produto) — rascunho
+
+Primeiro rascunho em 05/12/2026, para o autor testar e ajustar. Aula de 11/12/2026. **15 slides, 69 min**: Defesa do Desafio 01 (30), Abertura (4), Problema 1: não era isso (10), Problema 2: nada para mostrar (12), E a IA nisso? (3), Desafio 02 (10). Conteúdo: 29 min. Usa `estilos.css` próprio.
+
+O fio da aula:
+- A pergunta norteadora do plano (“Qual é a menor entrega que já resolve uma parte real do problema?”) tem duas metades, e cada uma é um problema que todo júnior vive. **Problema 1, “Fiz o que pediram. Não era isso.”** (parte real do problema): pedido não é problema, perguntar “pra quê?” até a dor, e critério de aceitação verificável. **Problema 2, “Três semanas e nada para mostrar.”** (menor entrega): construir por camada × por fatia vertical, escopo do MVP (agora × depois, com motivo) e a fatia que vira story com critérios.
+- Um caso do começo ao fim: **as padarias da Márcia**. Ela pede um painel com gráficos e filtros; o problema real é não saber, segunda às 8h, quanto cada loja vendeu. A fatia 1 (o MVP) é uma mensagem no celular com o total por loja. Os critérios C1 e C2 (“sem dados”, nunca R$ 0) são o caso de borda, como o centavo da Aula 01. É um caso composto: trocar por um caso vivido pelo autor, se houver.
+- Liga com a Aula 01: as camadas (Tela, Regras, Dados) organizam o código; as fatias organizam a entrega. A fatia 1 cobre “exatamente os critérios”, como a PoC cobria exatamente o modelo.
+- Animações: sublinhado da pergunta norteadora, escada do “pra quê?”, cartões que viram (vago → verificável), as duas grades enchendo semana a semana (por camada × por fatia), os pedidos da Márcia andando para “agora” e “depois” (`data-para`), e o “vocês” andando da PoC para o MVP.
+- **Desafio 02 é proposta**, ainda sem enunciado no repositório da turma: problema, escopo, 3 a 5 fatias com critérios, a fatia 1 funcionando (usada por alguém que não é o aluno; tela simples, dado num arquivo) e o diário. Na defesa, a mudança surpresa é “só mais uma coisinha”: agora ou depois, e por quê.
+
+Em aberto:
+- Trocar o caso das padarias por um caso vivido pelo autor?
+- A triagem tem 6 pedidos; a lição 10 pede 3 ou 4 para prever. Cortar dois?
+- Aprovar o Desafio 02, escrever o enunciado em `turma-piloto/desafio-02/` e as notas privadas no projeto “Tutoria”.
+
 ## Fluxo de trabalho
 
 - Antes de editar, `git pull`: outra sessão pode ter mudado o repositório.
@@ -89,3 +107,4 @@ Em aberto:
 - Aula nova: copie `aulas/modelo`, edite `conteudo.js`, adicione em `aulas/catalogo.js`, verifique e faça commit.
 - Publicação: GitHub Pages a partir da branch `main`, pasta raiz.
 - Depois de cada aula dada: avaliação em `docs/avaliacao-aula-NN.md` (pela transcrição) e lições novas em `docs/licoes-aprendidas.md`.
+- Ideias para depois (outras turmas, open source, problemas candidatos por semana): `ROADMAP.md`.
