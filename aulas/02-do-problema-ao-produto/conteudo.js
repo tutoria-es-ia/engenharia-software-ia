@@ -13,8 +13,10 @@
    Os dois são as duas metades da pergunta norteadora:
      “Qual é a menor entrega (2) que já resolve uma parte real do problema (1)?”
 
-   Um caso do começo ao fim: as padarias da Márcia. É um caso composto,
-   para ser trocado por um caso vivido pelo tutor, se houver um melhor.
+   Um caso do começo ao fim: as padarias da Márcia. Ela pede um painel;
+   o dev caprichou na Tela, mas a dor estava nos Dados: as lojas só mandam
+   a planilha quando ela liga, e segunda às 8h o painel está vazio.
+   É um caso composto, para ser trocado por um caso vivido pelo tutor.
    Nunca use um tema do cardápio do desafio como exemplo.
 
    Da semana 2 em diante, a primeira meia hora é a defesa do desafio
@@ -208,7 +210,7 @@ const SLIDES = [
         <p class="quem-diz">Márcia, dona de uma rede de padarias</p>
         <div class="demo">
           <p data-step="1"><b>O dev fez exatamente isso.</b> Com IA, em três semanas: gráficos, filtros, login, tudo.</p>
-          <p class="fala" data-step="2">Na apresentação: “Ficou lindo. Mas eu continuo passando a segunda de manhã no telefone com os gerentes.”</p>
+          <p class="fala" data-step="2">Na apresentação: “Ficou lindo. Mas segunda às 8h ele está vazio: as lojas só mandam a planilha quando eu ligo.”</p>
         </div>
       </div>`,
     roteiro: [
@@ -219,6 +221,7 @@ const SLIDES = [
       "Três semanas, tudo pronto",
       { pergunta: "Como foi a apresentação?", resposta: "Sem certa: deixar a turma prever." },
       { mostrar: "A reação da Márcia" },
+      "Painel vazio: dado não chegou",
       { pergunta: "Ele fez o pedido. O que deu errado?", resposta: "Construiu a solução pedida sem entender o problema." },
       "Problema 1: não era isso"
     ] },
@@ -231,8 +234,8 @@ const SLIDES = [
           <li class="pedido"><span class="k borda sm">pedido</span>Um painel com gráficos e filtros</li>
           <li data-step="1"><span class="pq">pra quê?</span>Para ver quanto cada loja vendeu</li>
           <li data-step="2"><span class="pq">pra quê?</span>Para decidir, na segunda, quanto cada loja produz na semana</li>
-          <li data-step="3"><span class="pq">e hoje?</span>Liga para cinco gerentes, junta planilhas e só decide depois do almoço</li>
-          <li class="problema" data-step="4"><span class="k out sm">problema</span>Segunda às 8h, a Márcia não sabe quanto cada loja vendeu.</li>
+          <li data-step="3"><span class="pq">e hoje?</span>Liga cobrando a planilha de cada loja; a última chega no almoço</li>
+          <li class="problema" data-step="4"><span class="k out sm">problema</span>Segunda às 8h, os números das cinco lojas ainda não chegaram.</li>
         </ol>
         <div class="callout info" data-step="5"><b>O pedido é a solução que o cliente imaginou.</b> O problema é o que dói.</div>
       </div>`,
@@ -243,12 +246,13 @@ const SLIDES = [
       { mostrar: "Primeiro “pra quê?”" },
       { pergunta: "E pra que ela quer saber isso?", resposta: "Para decidir a produção da semana." },
       { mostrar: "Segundo “pra quê?”" },
-      { pergunta: "Como ela faz isso hoje?", resposta: "Liga para os gerentes e junta planilhas." },
+      { pergunta: "Como ela faz isso hoje?", resposta: "Liga cobrando a planilha de cada loja." },
       { mostrar: "Como é hoje" },
       "Aqui está a dor",
       { mostrar: "O problema" },
       "Dá para conferir: segunda, 8h",
-      "O painel não tirava o telefone",
+      { pergunta: "Em que camada estava a dor?", resposta: "Nos Dados. Ele caprichou na Tela." },
+      "Painel bonito, sem dado, não serve",
       { mostrar: "Pedido × problema" },
       "Perguntar “pra quê?” até a dor",
       "Técnica: os cinco porquês",
@@ -328,6 +332,7 @@ const SLIDES = [
       { mostrar: "Vai para agora" },
       "Celular: uma mensagem basta",
       "Não precisa de app",
+      "Ela nunca pediu: o dado chegar",
       { mostrar: "O resto, para depois" },
       { pergunta: "Por que login fica para depois?", resposta: "Só a Márcia recebe. Não há tela para proteger." },
       { mostrar: "Os motivos" },
@@ -354,7 +359,7 @@ const SLIDES = [
         <div class="fatia-v" data-step="3">
           <div class="L-1"><b>Tela</b>uma mensagem no celular</div>
           <div class="L-2"><b>Regras</b>somar por loja, de segunda a domingo</div>
-          <div class="L-3"><b>Dados</b>as planilhas que as lojas já mandam</div>
+          <div class="L-3"><b>Dados</b>a planilha do caixa, que cada gerente envia no fechamento de domingo</div>
         </div>
       </div></div>`,
     roteiro: [
@@ -367,6 +372,7 @@ const SLIDES = [
       "Dado, quando, então",
       { mostrar: "A fatia, por camada" },
       "Fina, mas atravessa tudo",
+      "Inclui fazer o dado chegar",
       { pergunta: "Onde mora a regra do “sem dados”?", resposta: "Nas Regras. A Tela só mostra o que recebe." },
       "Story boa cabe numa semana"
     ] },
