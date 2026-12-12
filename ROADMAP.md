@@ -11,7 +11,9 @@ Cada aula parte de **um ou dois problemas reais do dia a dia de quem desenvolve*
 - Um caso do começo ao fim, que nunca é um tema do cardápio do desafio.
 - Se funcionar na Aula 02, as próximas seguem a mesma pegada. Avaliar pela transcrição, como na Aula 01.
 
-**Aula 02 (rascunho):** “Fiz o que pediram. Não era isso.” e “Três semanas e nada para mostrar.”, no caso das padarias da Márcia.
+**Aula 02 (dada em 11/12):** “Fiz o que pediram. Não era isso.” e “Três semanas e nada para mostrar.”, no caso das padarias da Márcia. Funcionou: a turma chegou à dor antes do slide e o resumo juntou os dois problemas na story. Avaliação em `docs/avaliacao-aula-02.md`.
+
+**Aula 03 (rascunho):** “Cliquei e não aconteceu nada.” e “Eu salvei. Sumiu.”, ainda nas padarias da Márcia (a fatia 2 trocou a planilha por uma tela no celular do gerente). Agora que a aula é técnica, os problemas são relatos de bug com causa objetiva, e uma demo reproduz os dois ao vivo.
 
 ### Problemas candidatos por semana
 
@@ -21,12 +23,29 @@ Rascunho para trocar por casos vividos. Cada um ainda precisa caber em 30 minuto
 |---|---|---|
 | 2 (alternativas) | “Só mais uma coisinha.” | Escopo: dizer “depois” com motivo, sem dizer “não” (hoje é a mudança surpresa da defesa) |
 | 2 (alternativas) | “Quanto tempo leva?” | Estimar fatiando até cada fatia caber numa semana |
-| 3 | “Cliquei e não aconteceu nada.” | Seguir uma ação da tela à API e ao banco para achar onde quebrou |
+| 3 (no rascunho) | “Cliquei e não aconteceu nada.” e “Eu salvei. Sumiu.” | Seguir uma ação da tela à API e ao banco para achar onde quebrou; memória × banco |
 | 4 | “O agente mexeu em 40 arquivos e eu não sei o que mudou.” | Contexto, plano antes do código, tarefa pequena, revisão do diff |
 | 5 | “Mexi aqui e quebrou lá.” | Responsabilidades, dependências, Git como rede de segurança |
 | 6 | “O bug que voltou.” | Reproduzir, corrigir e escrever o teste que pega a volta |
 | 7 | “No meu computador funciona.” | Ambiente, configuração, logs |
 | 8 | “Um requisito novo num sistema que não é seu.” | Ler antes de mudar, preservar o que existe, defender a decisão |
+
+## Feedback da turma: issue #3 (Augusto, 11/12/2026)
+
+[Feedbacks Aula 01 e 02](https://github.com/tutoria-es-ia/turma-piloto/issues/3), item por item: o que já entrou, o que está proposto no rascunho da Aula 03 e o que fica para o tutor decidir.
+
+| Sugestão | Onde está | Situação |
+|---|---|---|
+| Separar a introdução do curso da Aula 01: um encontro só para apresentações, prazos, desafios e currículo | Próxima turma (a avaliação da Aula 01 já sugeria separar) | Para depois |
+| Glossário de termos (PoC, MVP, AC...) ou um micro desafio de aquecimento: pesquisar os termos e abrir uma issue ou PR com o que entendeu | Aula 03 fecha com “Palavras de hoje”; o Desafio 03 (proposta) pede três palavras explicadas pelo aluno; lição 7 | Proposto. Falta criar o `GLOSSARIO.md` no repositório da turma. O micro desafio de aquecimento fica para a próxima turma |
+| Usar as ferramentas da chamada: Q&A, timer, transcrição | Roteiro da Aula 03: dúvidas no chat a qualquer hora, cronômetro à vista na defesa (lição 19) | Proposto. A transcrição já é gravada; dá para compartilhar com a turma, como o tutor sugeriu na Aula 02 |
+| Alunos que se ajudam (“se vira, mas me ajuda”, da 42) | Aula 03: um explica a palavra, o colega completa. Desafio 03 (proposta): “Travou? Primeiro o colega, na issue”. Na defesa, o colega já é stakeholder | Proposto |
+| Checkpoint no meio da semana (por exemplo, na terça) | Desafio 03 (proposta): uma frase na terça sobre onde o aluno está | Proposto. Falta decidir o canal (uma issue por semana, o grupo da turma) |
+| “Pace não negociável”: duas semanas seguidas sem entrega, fora | Não entrou em slide | Decisão do tutor |
+| Biblioteca: artigos, livros, trechos de vídeo | Pode começar como uma seção “Para ir além” em cada enunciado | Para depois |
+| Tirar a exigência de rodar só no terminal; incentivar ir além das regras, com consciência | Feito no Desafio 02; lição 18 | Feito |
+| Manter o tom descontraído e começar sempre pela defesa | Mantido, agora com cronômetro (lição 19) | Feito |
+| Lista curada de exercícios tradicionais; um portal da tutoria com plataformas conectadas | Junto das ideias de mentoria abaixo | Para depois |
 
 ## Para depois: sugestões do Augusto (turma piloto, dezembro de 2026)
 
