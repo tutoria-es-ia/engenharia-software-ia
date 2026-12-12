@@ -13,7 +13,7 @@ Cada aula parte de **um ou dois problemas reais do dia a dia de quem desenvolve*
 
 **Aula 02 (dada em 11/12):** “Fiz o que pediram. Não era isso.” e “Três semanas e nada para mostrar.”, no caso das padarias da Márcia. Funcionou: a turma chegou à dor antes do slide e o resumo juntou os dois problemas na story. Avaliação em `docs/avaliacao-aula-02.md`.
 
-**Aula 03 (rascunho):** “Cliquei e não aconteceu nada.” e “Eu salvei. Sumiu.”, ainda nas padarias da Márcia (a fatia 2 trocou a planilha por uma tela no celular do gerente). Agora que a aula é técnica, os problemas são relatos de bug com causa objetiva, e uma demo reproduz os dois ao vivo.
+**Aula 03 (rascunho v2):** “Cliquei e não aconteceu nada.”, “Eu salvei. Sumiu.”, “O total não bate.” e “A mensagem de segunda não chegou.”, ainda nas padarias da Márcia (a fatia 2 trocou a planilha por uma tela no celular do gerente). Agora que a aula é técnica, os problemas são relatos de bug com causa objetiva, e uma demo reproduz três deles ao vivo. Os dois últimos entraram para aprofundar API, banco e fluxo de dados, e para sair da web (o 4 não tem clique). A v1, com dois problemas, está na branch `aula-03-rascunho-v1`.
 
 ### Problemas candidatos por semana
 
@@ -23,7 +23,7 @@ Rascunho para trocar por casos vividos. Cada um ainda precisa caber em 30 minuto
 |---|---|---|
 | 2 (alternativas) | “Só mais uma coisinha.” | Escopo: dizer “depois” com motivo, sem dizer “não” (hoje é a mudança surpresa da defesa) |
 | 2 (alternativas) | “Quanto tempo leva?” | Estimar fatiando até cada fatia caber numa semana |
-| 3 (no rascunho) | “Cliquei e não aconteceu nada.” e “Eu salvei. Sumiu.” | Seguir uma ação da tela à API e ao banco para achar onde quebrou; memória × banco |
+| 3 (no rascunho) | “Cliquei e não aconteceu nada.”, “Eu salvei. Sumiu.”, “O total não bate.”, “A mensagem de segunda não chegou.” | Seguir uma ação da tela à API e ao banco para achar onde quebrou; memória × banco; contrato e tipos; um caminho sem clique |
 | 4 | “O agente mexeu em 40 arquivos e eu não sei o que mudou.” | Contexto, plano antes do código, tarefa pequena, revisão do diff |
 | 5 | “Mexi aqui e quebrou lá.” | Responsabilidades, dependências, Git como rede de segurança |
 | 6 | “O bug que voltou.” | Reproduzir, corrigir e escrever o teste que pega a volta |
