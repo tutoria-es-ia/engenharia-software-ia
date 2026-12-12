@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fechamento do dia — padarias da Márcia</title>
+<!-- Demo da Aula 03. O servidor está em servidor.js (um service worker):
+     os pedidos são HTTP de verdade e aparecem na aba Rede (F12).
+     ?versao=ia         a tela ignora a resposta de erro; o servidor guarda na memória
+     ?versao=corrigida  a tela mostra o motivo e trava o botão; o servidor grava no banco
+     &embutido=1        só o app, para o slide
+     Precisa do site publicado ou de um servidor local (python3 -m http.server). -->
+<link rel="stylesheet" href="../../../theme/theme.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font: 16px/1.4 var(--font); background: var(--bg); color: var(--text); }
+  .pagina { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
+  .topo { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+  .topo h1 { font-size: 20px; margin: 0; }
+  .versoes { display: flex; gap: 6px; }
+  .versoes a { font-size: 15px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-2); text-decoration: none; }
+  .versoes a[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+  .app { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+  .app header { padding: 12px 18px; background: var(--primary); color: var(--on-primary); }
+  .app header b { display: block; font-size: 18px; }
+  .app header span { font-size: 15px; opacity: .85; }
+  form { padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 600; color: var(--text-2); }
+  input, select { font: 17px var(--font); padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--text); width: 100%; }
+  input:focus, select:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
+  button { font: 700 17px var(--font); padding: 10px 14px; border: 0; border-radius: 10px; background: var(--primary); color: var(--on-primary); cursor: pointer; }
+  button:disabled { opacity: .6; cursor: progress; }
+  button.sec { background: var(--surface); color: var(--text); border: 1px solid var(--line); font-size: 15px; padding: 7px 12px; }
+  .aviso { min-height: 22px; margin: 0; font-size: 15px; font-weight: 700; }
+  .aviso.ok { color: var(--out); }
+  .aviso.erro { color: var(--hit); }
+
+  .bastidores { background: var(--surface); border: 1px dashed var(--text-3); border-radius: 16px; padding: 14px 18px; }
+  .bastidores h2 { font-size: 16px; margin: 0 0 6px; }
+  .bastidores h3 { font-size: 15px; margin: 14px 0 6px; color: var(--text-2); }
+  .bastidores p { margin: 0 0 8px; font-size: 15px; color: var(--text-2); }
+  .bastidores b { color: var(--text); }
+  .guardados { list-style: none; margin: 0 0 10px; padding: 0; font: 15px/1.5 var(--font-mono); }
+  .guardados li { padding: 3px 0; border-bottom: 1px solid var(--line); }
+  .guardados .vazio { font-family: var(--font); color: var(--text-3); font-style: italic; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+  .sem-servidor { margin: 0; padding: 14px 18px; font-size: 15px; color: var(--hit); }
+
+  /* no slide: só o app, do tamanho do celular */
+  body.embutido { background: var(--surface); }
+  body.embutido .pagina { display: block; padding: 0; max-width: none; }
+  body.embutido .topo, body.embutido .bastidores { display: none; }
+  body.embutido .app { border: 0; border-radius: 0; box-shadow: none; }
+  body.embutido .app header { padding: 10px 16px; }
+  body.embutido form { padding: 10px 16px 12px; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <div class="topo">
+    <h1>Padarias da Márcia: o app do gerente</h1>
+    <nav class="versoes" aria-label="Versão">
+      <a href="?versao=ia" data-v="ia">a que a IA fez</a>
+      <a href="?versao=corrigida" data-v="corrigida">corrigida</a>
+    </nav>
+  </div>
+
+  <section class="app">
+    <header><b>Fechamento do dia</b><span id="sub">Envie o total do caixa</span></header>
+    <form id="form" novalidate>
+      <label>Loja
+        <select name="loja"><option>Centro</option><option>Barra</option><option>Jardim</option><option>Vila Nova</option><option>Porto</option></select>
+      </label>
+      <label>Data <input type="date" name="data" required></label>
+      <label>Total do caixa (R$) <input type="text" name="total" inputmode="decimal" autocomplete="off" placeholder="ex.: 1.234,50"></label>
+      <button type="submit" id="enviar">Enviar</button>
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <aside class="bastidores">
+    <h2>Bastidores, para a aula</h2>
+    <p>Abra o <b>F12</b>, aba <b>Rede</b>, e envie. Cada pedido aparece lá, com o status e o corpo da resposta.</p>
+    <h3>O que o servidor tem guardado</h3>
+    <ul class="guardados" id="guardados"><li class="vazio">carregando…</li></ul>
+    <div class="botoes">
+      <button type="button" class="sec" id="reiniciar">Reiniciar o servidor</button>
+      <button type="button" class="sec" id="limpar">Limpar o banco</button>
+    </div>
+    <p><b>Reiniciar</b> apaga a memória do servidor, como uma atualização ou uma queda. Na versão da IA, os fechamentos estão só ali; na corrigida, estão no banco. Depois, recarregue a página.</p>
+    <p>O navegador também desliga um service worker parado há uns 30 segundos, como hospedagem grátis que “dorme”: na versão da IA, a memória pode sumir sozinha.</p>
+  </aside>
+</div>
+
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const versao = params.get("versao") === "corrigida" ? "corrigida" : "ia";
+  if (params.has("embutido")) document.body.classList.add("embutido");
+  document.querySelectorAll(".versoes a").forEach(a => { if (a.dataset.v === versao) a.setAttribute("aria-current", "page"); });
+
+  const API = `api/${versao}/fechamentos`;
+  const form = document.getElementById("form");
+  const botao = document.getElementById("enviar");
+  const avisoEl = document.getElementById("aviso");
+  const aviso = (txt, tipo) => { avisoEl.textContent = txt; avisoEl.className = "aviso" + (tipo ? " " + tipo : ""); };
+  form.data.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  /* liga o servidor (o service worker) antes de qualquer pedido */
+  async function ligarServidor() {
+    if (!("serviceWorker" in navigator) || location.protocol === "file:") throw new Error("sem servidor");
+    await navigator.serviceWorker.register("servidor.js");
+    if (navigator.serviceWorker.controller) return;
+    await new Promise(ok => navigator.serviceWorker.addEventListener("controllerchange", ok, { once: true }));
+  }
+
+  const dadosDoForm = () => ({ loja: form.loja.value, data: form.data.value, total: form.total.value });
+  const post = (dados) => fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
+
+  /* versão da IA: só trata o caso de sucesso */
+  async function enviarIA() {
+    aviso("");
+    const r = await post(dadosDoForm());
+    if (r.ok) aviso("Enviado.", "ok");
+    listar();
+  }
+
+  /* versão corrigida: trava o botão, espera a resposta e sempre diz o que aconteceu */
+  async function enviarCorrigida() {
+    botao.disabled = true;
+    aviso("Enviando…");
+    try {
+      const r = await post(dadosDoForm());
+      const corpo = await r.json().catch(() => ({}));
+      if (r.ok) aviso("Enviado: o servidor confirmou que gravou.", "ok");
+      else aviso("Não foi enviado: " + (corpo.erro || "erro " + r.status) + ".", "erro");
+    } catch (e) {
+      aviso("Sem conexão: nada foi enviado.", "erro");
+    } finally {
+      botao.disabled = false;
+      listar();
+    }
+  }
+
+  const lista = document.getElementById("guardados");
+  const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  async function listar() {
+    if (document.body.classList.contains("embutido")) return;
+    try {
+      const r = await fetch(API);
+      const itens = await r.json();
+      lista.innerHTML = itens.length
+        ? itens.map(f => `<li>${f.data} · ${f.loja} · ${brl(f.total)}</li>`).join("")
+        : `<li class="vazio">nada: a lista está vazia</li>`;
+    } catch (e) {
+      lista.innerHTML = `<li class="vazio">sem resposta do servidor</li>`;
+    }
+  }
+
+  function avisar(txt) {
+    return new Promise(ok => {
+      const ouvir = (e) => { navigator.serviceWorker.removeEventListener("message", ouvir); ok(e.data); };
+      navigator.serviceWorker.addEventListener("message", ouvir);
+      navigator.serviceWorker.controller.postMessage(txt);
+    });
+  }
+  document.getElementById("reiniciar").addEventListener("click", async () => { await avisar("reiniciar"); listar(); });
+  document.getElementById("limpar").addEventListener("click", async () => { await avisar("limpar-banco"); listar(); });
+
+  ligarServidor().then(() => {
+    form.addEventListener("submit", (e) => { e.preventDefault(); (versao === "ia" ? enviarIA : enviarCorrigida)(); });
+    listar();
+  }).catch(() => {
+    botao.disabled = true;
+    form.insertAdjacentHTML("afterend", `<p class="sem-servidor">Esta demo precisa de um servidor: abra pelo site do curso ou rode <code>python3 -m http.server</code> na raiz do repositório.</p>`);
+    lista.innerHTML = `<li class="vazio">sem servidor</li>`;
+  });
+})();
+</script>
+</body>
+</html>
