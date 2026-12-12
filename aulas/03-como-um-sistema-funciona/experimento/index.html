@@ -7,6 +7,7 @@
 <!-- Demo da Aula 03. O servidor está em servidor.js (um service worker):
      os pedidos são HTTP de verdade e aparecem na aba Rede (F12).
      ?versao=ia         a tela ignora a resposta de erro; o servidor guarda na memória
+     ?versao=virgula    a IA “aceitou vírgula”: “1.234,50” vira R$ 1,23
      ?versao=corrigida  a tela mostra o motivo e trava o botão; o servidor grava no banco
      &embutido=1        só o app, para o slide
      Precisa do site publicado ou de um servidor local (python3 -m http.server). -->
@@ -64,6 +65,7 @@
     <h1>Padarias da Márcia: o app do gerente</h1>
     <nav class="versoes" aria-label="Versão">
       <a href="?versao=ia" data-v="ia">a que a IA fez</a>
+      <a href="?versao=virgula" data-v="virgula">IA, “aceita vírgula”</a>
       <a href="?versao=corrigida" data-v="corrigida">corrigida</a>
     </nav>
   </div>
@@ -90,7 +92,7 @@
       <button type="button" class="sec" id="reiniciar">Reiniciar o servidor</button>
       <button type="button" class="sec" id="limpar">Limpar o banco</button>
     </div>
-    <p><b>Reiniciar</b> apaga a memória do servidor, como uma atualização ou uma queda. Na versão da IA, os fechamentos estão só ali; na corrigida, estão no banco. Depois, recarregue a página.</p>
+    <p><b>Reiniciar</b> apaga a memória do servidor, como uma atualização ou uma queda. Nas versões da IA, os fechamentos estão só ali; na corrigida, estão no banco. Depois, recarregue a página.</p>
     <p>O navegador também desliga um service worker parado há uns 30 segundos, como hospedagem grátis que “dorme”: na versão da IA, a memória pode sumir sozinha.</p>
   </aside>
 </div>
@@ -98,7 +100,7 @@
 <script>
 (function () {
   const params = new URLSearchParams(location.search);
-  const versao = params.get("versao") === "corrigida" ? "corrigida" : "ia";
+  const versao = ["virgula", "corrigida"].includes(params.get("versao")) ? params.get("versao") : "ia";
   if (params.has("embutido")) document.body.classList.add("embutido");
   document.querySelectorAll(".versoes a").forEach(a => { if (a.dataset.v === versao) a.setAttribute("aria-current", "page"); });
 
@@ -171,7 +173,7 @@
   document.getElementById("limpar").addEventListener("click", async () => { await avisar("limpar-banco"); listar(); });
 
   ligarServidor().then(() => {
-    form.addEventListener("submit", (e) => { e.preventDefault(); (versao === "ia" ? enviarIA : enviarCorrigida)(); });
+    form.addEventListener("submit", (e) => { e.preventDefault(); (versao === "corrigida" ? enviarCorrigida : enviarIA)(); });
     listar();
   }).catch(() => {
     botao.disabled = true;

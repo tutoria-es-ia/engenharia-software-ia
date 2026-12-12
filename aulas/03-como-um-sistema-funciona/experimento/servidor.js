@@ -6,17 +6,20 @@
    api/<versao>/fechamentos e responde com status e corpo em JSON.
    Por isso cada pedido aparece na aba Rede (F12), como num sistema real.
 
-   Duas versões, para os dois problemas da aula:
+   Três versões, para os problemas da aula:
      ia         o que a IA fez quando ninguém disse onde guardar:
-                uma lista, na memória. Reiniciou, sumiu.
+                uma lista, na memória. Reiniciou, sumiu. (problemas 1 e 2)
+     virgula    a IA depois do pedido “aceita vírgula no total”: troca a
+                vírgula por ponto e lê o número. “1.234,50” vira 1.234,
+                e o resumo mostra R$ 1,23. (problema 3)
      corrigida  grava no banco (IndexedDB, o banco que vem no navegador)
                 e só responde 201 depois que o banco confirmou.
-   As regras são as mesmas nas duas. A diferença da tela está no index.html.
+   A diferença da tela está no index.html.
    ===================================================================== */
 const LOJAS = ["Centro", "Barra", "Jardim", "Vila Nova", "Porto"];
 const LATENCIA = 400; // ms: a rede de verdade não é instantânea
 
-let memoria = []; // versão da IA: uma lista, na memória
+let memoria = { ia: [], virgula: [] }; // versões da IA: uma lista, na memória
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
@@ -24,12 +27,12 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 /* bastidores da aula: reiniciar o servidor (apaga a memória) e limpar o banco */
 self.addEventListener("message", (e) => {
   const responder = (txt) => e.source && e.source.postMessage(txt);
-  if (e.data === "reiniciar") { memoria = []; responder("reiniciado"); }
+  if (e.data === "reiniciar") { memoria = { ia: [], virgula: [] }; responder("reiniciado"); }
   if (e.data === "limpar-banco") e.waitUntil(noBanco.limpar().then(() => responder("banco-limpo")));
 });
 
 self.addEventListener("fetch", (e) => {
-  const rota = new URL(e.request.url).pathname.match(/\/api\/(ia|corrigida)\/fechamentos$/);
+  const rota = new URL(e.request.url).pathname.match(/\/api\/(ia|virgula|corrigida)\/fechamentos$/);
   if (rota) e.respondWith(atender(rota[1], e.request));
 });
 
@@ -40,7 +43,7 @@ const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 async function atender(versao, req) {
   await espera(LATENCIA);
-  const guardar = versao === "ia" ? naMemoria : noBanco;
+  const guardar = versao === "corrigida" ? noBanco : naMemoria(versao);
   try {
     if (req.method === "GET") return json(200, await guardar.listar());
     if (req.method !== "POST") return json(405, { erro: "método não aceito" });
@@ -48,12 +51,20 @@ async function atender(versao, req) {
     let f;
     try { f = await req.json(); } catch { return json(400, { erro: "corpo inválido: mande JSON" }); }
 
-    /* regras: iguais nas duas versões */
+    /* regras */
     if (!LOJAS.includes(f.loja)) return json(400, { erro: "loja desconhecida" });
     if (!/^\d{4}-\d{2}-\d{2}$/.test(f.data || "")) return json(400, { erro: "data inválida (exemplo: 2026-12-12)" });
-    if (!/^\d+(\.\d{1,2})?$/.test(String(f.total ?? "").trim())) return json(400, { erro: "total inválido (exemplo: 1234.50)" });
+    let total;
+    if (versao === "virgula") {
+      /* a correção da IA para “aceita vírgula”: “1.234,50” → “1.234.50” → 1.234 */
+      total = parseFloat(String(f.total ?? "").replace(",", "."));
+      if (isNaN(total) || total < 0) return json(400, { erro: "total inválido" });
+    } else {
+      if (!/^\d+(\.\d{1,2})?$/.test(String(f.total ?? "").trim())) return json(400, { erro: "total inválido (exemplo: 1234.50)" });
+      total = Number(f.total);
+    }
 
-    const novo = { loja: f.loja, data: f.data, total: Number(f.total) };
+    const novo = { loja: f.loja, data: f.data, total };
     await guardar.gravar(novo);
     return json(201, novo);
   } catch (erro) {
@@ -61,11 +72,11 @@ async function atender(versao, req) {
   }
 }
 
-/* versão da IA */
-const naMemoria = {
-  listar: async () => memoria,
-  gravar: async (f) => { memoria.push(f); }
-};
+/* versões da IA: cada uma com a sua lista, na memória */
+const naMemoria = (versao) => ({
+  listar: async () => memoria[versao],
+  gravar: async (f) => { memoria[versao].push(f); }
+});
 
 /* versão corrigida */
 function abrirBanco() {
