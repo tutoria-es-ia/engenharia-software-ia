@@ -26,7 +26,8 @@ O repositório segue a mesma ideia que a Aula 01 ensina: cada camada tem uma res
 │   │   ├── index.html     casca padrão (igual em todas as aulas)
 │   │   ├── conteudo.js    blocos, slides e roteiro
 │   │   └── estilos.css    visual que só esta aula usa
-│   └── 02-do-problema-ao-produto/   rascunho
+│   ├── 02-do-problema-ao-produto/
+│   └── 03-como-um-sistema-funciona/   rascunho, com a demo em experimento/
 ├── ferramentas/
 │   ├── verificar.js       confere roteiro, revelações e tempo antes da aula
 │   └── empacotar.js       gera um .html único por aula
@@ -134,9 +135,9 @@ A capa usa `capa: { titulo, lead, extra, rotulo }` no lugar de `html` e já sai 
 - `C.trilha(itens, { passos, destaque, colunas })`: cartões numerados em sequência, como as oito semanas do curso.
 - `C.abstracoes(itens, { passos, texto, destaque })`: as três abstrações do curso lado a lado (a caixa, o fluxo, as camadas), cada uma com um desenho pequeno, a pergunta que responde e uma descrição ou exemplo.
 - `C.camadas(lista, { passos })`: camadas empilhadas (ex.: Tela, Regras, Dados), cada uma com o que faz e o que não faz.
-- `C.mudancas(lista, dica)`: botões de "e se mudar?" que destacam o que muda. Funciona com a matriz, as camadas e as peças do fluxo (qualquer elemento com `data-cell`). O slide precisa ter `mudancas: lista`.
+- `C.mudancas(lista, dica)`: botões de "e se mudar?" que destacam o que muda. Funciona com a matriz, as camadas e as peças do fluxo (qualquer elemento com `data-cell`). O slide precisa ter `mudancas: lista`. Cada item pode trocar o texto das etiquetas com `rotulos` (padrão `{ hit: "muda", novo: "novo", sai: "sai" }`); a Aula 03 usa `{ hit: "procure aqui" }` num diagnóstico.
 
-As classes de layout disponíveis (`qlist`, `cols4`, `io`, `nest`, `tree`, `prompts`, `check`, `callout`, `ev`, `mit` e outras) estão em `core/slides.css`, cada grupo com um comentário. O bloco do desafio, que toda aula tem no fim, também está lá: `entregas`, `rn` (regras numeradas), `poc-ex` com a tabela `rastro`, `entrega`, `faq`, `defesa` e `prazo`.
+As classes de layout disponíveis (`qlist`, `cols4`, `io`, `nest`, `tree`, `prompts`, `check`, `callout`, `ev`, `mit` e outras) estão em `core/slides.css`, cada grupo com um comentário. A abertura das aulas orientadas a problema também: `norte` com as metades sublinhadas (`sub p1`, `sub p2`) e os cartões `probs`. E o bloco do desafio, que toda aula tem no fim: `entregas`, `rn` (regras numeradas), `poc-ex` com a tabela `rastro`, `entrega`, `entrega-curta`, `de-para`, `regras-d`, `faq`, `defesa` e `prazo`.
 
 ### Estilos de uma aula só
 
