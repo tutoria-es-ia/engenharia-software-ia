@@ -1,17 +1,23 @@
 /* =====================================================================
    CAMADA DE CONTEÚDO — Aula 03: Como um sistema funciona
 
-   RASCUNHO (12/12/2026). Segunda aula orientada a problema, e a primeira
-   técnica. Os problemas agora são objetivos: dois relatos de bug que
-   todo dev júnior recebe, com uma causa que dá para achar.
+   RASCUNHO v2 (12/12/2026). Segunda aula orientada a problema, e a
+   primeira técnica. Os problemas agora são objetivos: quatro relatos de
+   bug que todo dev júnior recebe, cada um com uma causa que dá para achar.
+   (A v1, só com os problemas 1 e 2, está na branch aula-03-rascunho-v1.)
      Problema 1, “Cliquei e não aconteceu nada.”
        → o caminho de um clique (tela, requisição, servidor, banco,
          resposta), HTTP e status, e a aba Rede como primeira pista.
      Problema 2, “Eu salvei. Sumiu.”
        → onde o dado está em cada etapa, memória × banco, persistir.
-   Os dois são as duas metades da pergunta norteadora do plano:
-     “Onde está a informação em cada etapa (2) e quem é responsável
-      por processá-la (1)?”
+     Problema 3, “O total não bate.”
+       → a forma do dado em cada caixa, o contrato da API, tipos no banco.
+     Problema 4, “A mensagem de segunda não chegou.”
+       → um caminho sem clique (agendador), SQL, o servidor como cliente
+         da API de outra empresa, e o log como pista quando não há tela.
+   Eles se dividem entre as duas metades da pergunta norteadora do plano:
+     “Onde está a informação em cada etapa (2 e 4) e quem é responsável
+      por processá-la (1 e 3)?”
 
    Um caso do começo ao fim: as padarias da Márcia, a mesma da Aula 02.
    A fatia 2 trocou a planilha por uma tela: cada gerente digita o
@@ -20,12 +26,17 @@
        não mostrou nada;
      - a Barra recebeu 201 e “Enviado”, mas o servidor guardou numa lista
        na memória; reiniciou no domingo, e na segunda o resumo mostrou
-       “sem dados” (o C2 da Aula 02 pegou o erro).
+       “sem dados” (o C2 da Aula 02 pegou o erro);
+     - a IA “aceitou vírgula” trocando vírgula por ponto, e “1.234,50”
+       virou 1.234: o resumo mostrou R$ 1,23;
+     - três meses depois, a chave da API de mensagens venceu (401), e o
+       resumo de segunda falhou sem avisar ninguém.
    Nunca use um tema do cardápio do desafio como exemplo.
 
    Demo ao vivo: experimento/ (o app do gerente, com um servidor de
-   verdade rodando num service worker). ?versao=ia tem os dois bugs;
-   ?versao=corrigida, não. Precisa do site ou de um servidor local.
+   verdade rodando num service worker). ?versao=ia tem os bugs dos
+   problemas 1 e 2; ?versao=virgula, o do problema 3; ?versao=corrigida,
+   nenhum. Precisa do site ou de um servidor local.
 
    Confira com: node ferramentas/verificar.js 03
    ===================================================================== */
@@ -37,6 +48,8 @@ const BLOCOS = [
   { nome: "Abertura", pausa: false },
   { nome: "Problema 1: nada aconteceu" },
   { nome: "Problema 2: salvei e sumiu" },
+  { nome: "Problema 3: não bate" },
+  { nome: "Problema 4: não chegou" },
   { nome: "E a IA nisso?", pausa: false },
   { nome: "Palavras de hoje" },
   { nome: "Desafio 03" }
@@ -89,18 +102,42 @@ const EVENTOS = [
     txt: "Só o banco continua. É isso que “persistir” quer dizer." }
 ];
 
+/* Problema 3: o mesmo número em cada caixa, depois que a IA “aceitou vírgula”.
+   passo 1 mostra o começo e o fim; o meio aparece depois da turma prever. */
+const ESTEIRA = [
+  { onde: "Tela",       cor: 1, passo: 1, dado: `1.234,50`,                         tipo: "texto que o gerente digitou" },
+  { onde: "Requisição", cor: 0, passo: 2, dado: `"total": "1.234,50"`,              tipo: "texto, dentro do JSON" },
+  { onde: "Servidor",   cor: 2, passo: 3, culpa: true,
+    dado: `"1.234,50".replace(",", ".")  →  "1.234.50"<br>parseFloat("1.234.50")      →  1.234`,
+    tipo: "a correção da IA" },
+  { onde: "Banco",      cor: 3, passo: 4, dado: `total REAL  →  1.234`,             tipo: "número com casas decimais" },
+  { onde: "Resumo",     cor: 1, passo: 1, dado: `R$&nbsp;1,23`,                     tipo: "o que a Márcia leu na segunda" }
+];
+
+/* Problema 4: o log do servidor na segunda de manhã */
+const LOG = [
+  { passo: 1, t: "08:00:00", quem: "agendador", txt: "resumo da semana: começou" },
+  { passo: 1, t: "08:00:00", quem: "banco    ", txt: "5 lojas somadas" },
+  { passo: 2, t: "08:00:01", quem: "mensagens", txt: `POST /v1/mensagens → 401 {"erro": "token expirado"}`, erro: true },
+  { passo: 3, t: "08:00:01", quem: "agendador", txt: "resumo da semana: falhou" }
+];
+
 /* Palavras de hoje: viram o glossário da turma (sugestão da issue #3) */
 const PALAVRAS = [
-  ["Front-end",      "O que roda no aparelho de quem usa: a tela."],
+  ["Front-end",      "O que roda no aparelho de quem usa."],
   ["Back-end",       "O que roda no servidor: as regras."],
-  ["Requisição",     "O pedido que a tela manda ao servidor."],
-  ["Resposta",       "O que volta: um status e, às vezes, dados."],
-  ["HTTP",           "O idioma dos pedidos e das respostas na web."],
-  ["API",            "Os pedidos que um servidor aceita: método e endereço."],
-  ["Status",         "O número da resposta: 2xx certo, 4xx pedido errado, 5xx servidor quebrou."],
-  ["JSON",           "Um jeito de escrever dados em texto: nome e valor."],
-  ["Banco de dados", "Onde o dado fica guardado e organizado."],
-  ["Persistir",      "Guardar de um jeito que sobrevive quando o programa para."]
+  ["Requisição",     "O pedido de um sistema a outro."],
+  ["Resposta",       "O que volta, com status 2xx, 4xx, 5xx."],
+  ["HTTP",           "O idioma dos pedidos na web."],
+  ["JSON",           "Dados em texto: nome e valor."],
+  ["API",            "Os pedidos que um sistema aceita."],
+  ["Contrato",       "O combinado da API, por escrito."],
+  ["Banco de dados", "Onde o dado fica, em tabelas."],
+  ["SQL",            "A língua para pedir dados ao banco."],
+  ["Persistir",      "Guardar de um jeito que sobrevive."],
+  ["Agendador",      "Um relógio que dispara uma ação."],
+  ["Log",            "O diário do servidor, com os erros."],
+  ["Token",          "A chave para entrar em outro sistema."]
 ];
 
 /* Desafio 03 (proposta): as cinco entregas e a pergunta de cada uma */
@@ -152,23 +189,30 @@ const SLIDES = [
     ] },
 
   /* ---------------- Bloco 2: Abertura ---------------- */
-  { b: 1, min: 2, titulo: "Dois recados da Márcia",
+  { b: 1, min: 3, titulo: "Quatro recados da Márcia",
     html: `
-      <h2 class="s-title" style="max-width:none">A Márcia voltou. Com dois recados.</h2>
-      <p class="s-lead">A fatia 2 trocou a planilha por uma tela: cada gerente digita o fechamento do dia no celular.</p>
+      <h2 class="s-title" style="max-width:none">A Márcia voltou. Com quatro recados.</h2>
+      <p class="s-lead" style="max-width:none">A fatia 2 trocou a planilha por uma tela no celular do gerente. Toda segunda, às 8h, o resumo chega sozinho.</p>
       <div class="s-body">
-        <div class="recados">
-          <div class="recado" data-step="1"><span class="de">Gerente da loja do Centro · sábado, 21h40</span><p>Cliquei em Enviar e não aconteceu nada. Tentei cinco vezes.</p></div>
-          <div class="recado" data-step="2"><span class="de">Márcia · segunda, 8h02</span><p>A Barra apareceu “sem dados”. O gerente jura que enviou: a tela disse “Enviado”.</p></div>
+        <div class="recados quatro">
+          <div class="recado" data-step="1"><span class="de">Gerente do Centro · sábado, 21h40</span><p>Cliquei em Enviar e não aconteceu nada. Tentei cinco vezes.</p></div>
+          <div class="recado" data-step="2"><span class="de">Márcia · segunda, 8h02</span><p>A Barra apareceu “sem dados”. O gerente jura que a tela disse “Enviado”.</p></div>
+          <div class="recado" data-step="3"><span class="de">Márcia · na segunda seguinte, 8h10</span><p>O Centro vendeu R$&nbsp;1,23 no sábado? Foi o melhor dia do mês.</p></div>
+          <div class="recado" data-step="4"><span class="de">Márcia · numa segunda de março, 8h30</span><p>Hoje o resumo não chegou. Ninguém mexeu em nada.</p></div>
         </div>
       </div>`,
     roteiro: [
       "A Márcia da semana passada",
       "Fatia 2: tela do fechamento",
+      "Resumo de segunda: automático",
       { mostrar: "Recado do Centro" },
       "Relato de bug real: vago",
-      { mostrar: "Recado da Márcia" },
+      { mostrar: "Barra sem dados" },
       "“Sem dados”: o C2 funcionou",
+      { mostrar: "R$ 1,23" },
+      "Número errado, sem erro nenhum",
+      { mostrar: "O resumo não chegou" },
+      "Ninguém clicou em nada",
       { pergunta: "O que vocês fazem primeiro?", resposta: "Sem certa. O comum: abrir o código ou pedir à IA." },
       "Hoje: descobrir onde parou"
     ] },
@@ -179,18 +223,24 @@ const SLIDES = [
       <div class="s-body">
         <p class="norte"><span class="sub p2" data-step="2">Onde está a informação em cada etapa</span> e <span class="sub p1" data-step="1">quem é responsável por processá-la</span>?</p>
         <div class="probs">
-          <div class="prob p1" data-step="1"><span class="n">Problema 1 de 2</span><h4>“Cliquei e não aconteceu nada.”</h4></div>
-          <div class="prob p2" data-step="2"><span class="n">Problema 2 de 2</span><h4>“Eu salvei. Sumiu.”</h4></div>
+          <div class="prob p1" data-step="1"><span class="n">Problema 1 de 4</span><h4>“Cliquei e não aconteceu nada.”</h4></div>
+          <div class="prob p2" data-step="2"><span class="n">Problema 2 de 4</span><h4>“Eu salvei. Sumiu.”</h4></div>
+          <div class="prob p1" data-step="3"><span class="n">Problema 3 de 4</span><h4>“O total não bate.”</h4></div>
+          <div class="prob p2" data-step="4"><span class="n">Problema 4 de 4</span><h4>“A mensagem de segunda não chegou.”</h4></div>
         </div>
       </div>`,
     roteiro: [
       "Ler a pergunta inteira",
-      "Duas metades, dois problemas",
+      "Duas metades, quatro problemas",
       { mostrar: "“Quem é responsável”" },
       "Problema 1: achar a caixa",
       { mostrar: "“Onde está a informação”" },
       "Problema 2: onde o dado estava",
-      "Todo júnior recebe os dois",
+      { mostrar: "Problema 3" },
+      "Quem converte o dado",
+      { mostrar: "Problema 4" },
+      "Onde parou, sem tela",
+      "Todo júnior recebe os quatro",
       { pergunta: "Alguém já viveu um desses?", resposta: "Sem certa: o chamado duplicado conta." }
     ] },
 
@@ -378,8 +428,155 @@ app.post("/fechamentos", (req, res) =&gt; {
       "“Enviado” só depois do banco"
     ] },
 
-  /* ---------------- Bloco 5: E a IA nisso? ---------------- */
-  { b: 4, min: 3, titulo: "A evidência é o pedido",
+  /* ---------------- Bloco 5: Problema 3, não bate ---------------- */
+  { b: 4, min: 4, titulo: "O total não bate",
+    html: `
+      <h2 class="s-title" style="max-width:none;margin-bottom:10px">Em que caixa o número mudou?</h2>
+      <p class="s-lead" style="max-width:none">A IA recebeu o pedido “aceita vírgula”. No sábado, o Centro enviou “1.234,50”.</p>
+      <div class="s-body">
+        <div class="esteira">${ESTEIRA.map(e =>
+          `<div class="passo-e${e.cor ? ` L-${e.cor}` : ""}${e.culpa ? " culpa" : ""}" data-step="${e.passo}"><span class="onde-e">${e.onde}</span><span class="dado-e">${e.dado}</span><span class="tipo-e">${e.tipo}</span></div>`).join("")}
+        </div>
+        <div class="callout" data-step="5"><b>Cada caixa converte o dado, e cada conversão é uma decisão.</b> Esta ninguém tomou: a IA chutou, e o ponto de milhar virou ponto decimal.</div>
+      </div>`,
+    roteiro: [
+      "Problema 3: o total não bate",
+      "A IA “consertou” o problema 1",
+      { mostrar: "Começo e fim" },
+      "Entrou 1.234,50, saiu 1,23",
+      { pergunta: "Em que caixa o número mudou?", resposta: "Sem certa: deixar a turma prever." },
+      { mostrar: "Requisição" },
+      "Ainda texto, ainda certo",
+      { mostrar: "Servidor" },
+      "Ponto de milhar virou decimal",
+      "Ao vivo: demo, versão vírgula",
+      { mostrar: "Banco" },
+      "Guardou o errado, sem reclamar",
+      { mostrar: "Cada conversão é decisão" },
+      { pergunta: "Quem deveria converter “1.234,50”?", resposta: "Uma caixa só, combinada. Em geral a tela; o servidor confere." }
+    ] },
+
+  { b: 4, min: 3, titulo: "O contrato e a tabela",
+    html: `
+      <h2 class="s-title" style="max-width:none;margin-bottom:10px">Quem decide o formato?</h2>
+      <p class="s-lead" style="max-width:none">O <b>contrato</b> da API: o combinado de que pedidos existem, que campos vão e em que formato.</p>
+      <div class="s-body">
+        <div class="combinado">
+          <div class="ficha-api contrato" data-step="1">
+            <h4>O contrato do pedido</h4>
+            <code class="cab">POST /fechamentos</code>
+            <dl>
+              <dt>loja</dt><dd>texto, uma das cinco lojas</dd>
+              <dt>data</dt><dd><code>AAAA-MM-DD</code></dd>
+              <dt>total_centavos</dt><dd>número inteiro, sem vírgula: <code>123450</code></dd>
+              <dt>respostas</dt><dd><code>201</code> gravou &nbsp;·&nbsp; <code>400</code> e o motivo</dd>
+            </dl>
+          </div>
+          <div class="ficha-api tabela L-3" data-step="2">
+            <h4>A tabela no banco</h4>
+            <code class="cab">fechamentos</code>
+            <dl>
+              <dt>id</dt><dd>inteiro, o banco gera</dd>
+              <dt>loja</dt><dd>texto</dd>
+              <dt>data</dt><dd>data</dd>
+              <dt>total_centavos</dt><dd>inteiro</dd>
+            </dl>
+            <small>Cada linha é um fechamento; cada coluna tem um tipo. O banco recusa o que não cabe.</small>
+          </div>
+        </div>
+        <div class="callout info" data-step="3"><b>Converta uma vez, na borda, e escreva o combinado.</b> A tela transforma “1.234,50” em 123450, o servidor confere e o banco guarda centavos inteiros, como o centavo da Aula 01.</div>
+      </div>`,
+    roteiro: [
+      "Faltou um combinado",
+      { mostrar: "O contrato do pedido" },
+      "Campos e formatos, por escrito",
+      "Tela e servidor leem igual",
+      { pergunta: "Por que centavos inteiros?", resposta: "Número quebrado perde centavo na soma. Inteiro não perde." },
+      "Ao vivo: Console, 0.1 + 0.2",
+      { mostrar: "A tabela no banco" },
+      "Tabela, linha, coluna, tipo",
+      "Contrato e tabela batem",
+      { mostrar: "Converta uma vez, na borda" },
+      "O centavo da Aula 01",
+      "Contrato escrito vira contexto à IA"
+    ] },
+
+  /* ---------------- Bloco 6: Problema 4, não chegou ---------------- */
+  { b: 5, min: 4, titulo: "Ninguém clicou",
+    html: `
+      <h2 class="s-title" style="max-width:none;margin-bottom:10px">Ninguém clicou. Por onde o dado passa?</h2>
+      <p class="s-lead" style="max-width:none">O resumo não tem tela: começa num <b>agendador</b>, um relógio que dispara uma ação.</p>
+      <div class="s-body">
+        <div class="sem-clique">
+          <div class="no" data-step="1"><span class="onde">toda segunda, 8h</span><h4>Agendador</h4><p>Acorda e chama o resumo.</p></div>
+          <i class="seta-h" data-step="2"></i>
+          <div class="no L-2" data-step="2"><span class="onde">longe, na empresa</span><h4>Servidor</h4><p>Pede ao banco a soma da semana e monta a mensagem.</p></div>
+          <i class="seta-h" data-step="3"></i>
+          <div class="no fora" data-step="3"><span class="onde">outra empresa</span><h4>API de mensagens</h4><code>POST /v1/mensagens</code><p>com a chave de acesso</p></div>
+          <i class="seta-h" data-step="4"></i>
+          <div class="no L-1" data-step="4"><span class="onde">no bolso da Márcia</span><h4>Celular</h4><p>A mensagem com o total por loja.</p></div>
+          <div class="banco-sql L-3" data-step="2">
+            <span class="rot-sql">Banco · <b>SQL</b>, a língua para pedir dados ao banco</span>
+<pre>SELECT loja, SUM(total_centavos) AS total
+FROM fechamentos
+WHERE data BETWEEN '2027-03-08' AND '2027-03-14'
+GROUP BY loja;</pre>
+          </div>
+        </div>
+        <div class="callout info" data-step="5"><b>Nem todo caminho começa num clique.</b> E aqui o seu servidor é o cliente: quem responde é a API de outra empresa.</div>
+      </div>`,
+    roteiro: [
+      "Problema 4: o resumo não chegou",
+      "Ninguém clicou em nada",
+      { pergunta: "Quem começa este caminho?", resposta: "Um relógio: o agendador, toda segunda às 8h." },
+      { mostrar: "Agendador" },
+      "Relógio que dispara uma ação",
+      { mostrar: "Servidor e banco" },
+      "O banco soma, não a tela",
+      "SQL: pedir dados ao banco",
+      { pergunta: "Por que somar no banco?", resposta: "Volta uma linha por loja, não todos os fechamentos." },
+      { mostrar: "API de mensagens" },
+      "Agora o servidor é cliente",
+      "Leva a chave de acesso",
+      { mostrar: "Celular da Márcia" },
+      { mostrar: "Nem todo caminho tem clique" },
+      "Bot, app, integração: mesmo caminho"
+    ] },
+
+  { b: 5, min: 4, titulo: "Sem tela, o log",
+    html: `
+      <h2 class="s-title" style="max-width:none;margin-bottom:10px">Sem tela. Onde está a pista?</h2>
+      <p class="s-lead" style="max-width:none">O <b>log</b> é o diário do servidor: uma linha para cada coisa que ele fez, e para cada erro.</p>
+      <div class="s-body">
+        <div class="log">${LOG.map(l =>
+          `<div class="${l.erro ? "erro" : ""}" data-step="${l.passo}"><span class="t">${l.t}</span>  <span class="quem">${l.quem}</span>  ${l.txt}</div>`).join("")}
+        </div>
+        <div class="achados" data-step="4">
+          <p><b>401: não autorizado.</b> A chave de acesso, o <b>token</b>, tem validade. Venceu.</p>
+          <p><b>O não veio de fora.</b> Ninguém mexeu no código; quem recusou foi a outra empresa.</p>
+          <p><b>Falhou em silêncio.</b> Como a tela que engoliu o <code>400</code>: ninguém foi avisado.</p>
+        </div>
+        <div class="callout" data-step="5"><b>Sem tela, o log é a sua aba Rede.</b> E toda falha avisa alguém: “dado que o envio falhou, às 8h05 quem cuida do sistema recebe um alerta”.</div>
+      </div>`,
+    roteiro: [
+      "Sem tela, sem aba Rede",
+      "Log: o diário do servidor",
+      { mostrar: "Começou e somou" },
+      { pergunta: "Até onde o dado chegou?", resposta: "Até o servidor: o banco somou certo." },
+      { mostrar: "A chamada para fora" },
+      "401: não autorizado",
+      "Token: a chave, que vence",
+      { mostrar: "Falhou" },
+      "E ninguém ficou sabendo",
+      { mostrar: "O que o log contou" },
+      { pergunta: "O que esta falha lembra?", resposta: "A tela que engoliu o 400: falha em silêncio." },
+      { mostrar: "Log e alerta" },
+      "Vira critério: falha avisa",
+      "Token: semana 6. Logs: 7."
+    ] },
+
+  /* ---------------- Bloco 7: E a IA nisso? ---------------- */
+  { b: 6, min: 3, titulo: "A evidência é o pedido",
     html: `
       <h2 class="s-title" style="max-width:none">Para a IA, a evidência é o pedido.</h2>
       <div class="s-body">
@@ -401,11 +598,13 @@ app.post("/fechamentos", (req, res) =&gt; {
       { mostrar: "IA para ler" },
       "Peça o mapa do caminho",
       "“Explique como para uma criança”",
-      "E diga onde guardar"
+      "E diga onde guardar",
+      "Problema 3: “aceita vírgula”, vago",
+      "Mande o contrato como contexto"
     ] },
 
-  /* ---------------- Bloco 6: Palavras de hoje ---------------- */
-  { b: 5, min: 2, titulo: "Palavras de hoje",
+  /* ---------------- Bloco 8: Palavras de hoje ---------------- */
+  { b: 7, min: 2, titulo: "Palavras de hoje",
     html: `
       <h2 class="s-title" style="max-width:none;margin-bottom:10px">As palavras de hoje.</h2>
       <p class="s-lead" style="max-width:none">Vão para o glossário da turma. Faltou alguma? Pergunte agora.</p>
@@ -420,13 +619,13 @@ app.post("/fechamentos", (req, res) =&gt; {
       "Palavra faltando: anotar"
     ] },
 
-  /* ---------------- Bloco 7: Desafio 03 (proposta) ----------------
+  /* ---------------- Bloco 9: Desafio 03 (proposta) ----------------
      PROPOSTA para discutir com o autor. Quando aprovada, o enunciado vai
      para o repositório da turma (desafio-03/) ANTES da aula, e este bloco
      segue o enunciado. Os exemplos usam as padarias, nunca um tema do
      cardápio. As quebras da defesa (“Onde parou?”) ficam nas notas
      privadas do projeto “Tutoria”. */
-  { b: 6, min: 2, titulo: "Siga o dado",
+  { b: 8, min: 2, titulo: "Siga o dado",
     html: `
       <h2 class="s-title" style="max-width:none">Desafio 03: siga o dado.</h2>
       <div class="s-body">
@@ -454,7 +653,7 @@ app.post("/fechamentos", (req, res) =&gt; {
       "O problema 2, virando critério"
     ] },
 
-  { b: 6, min: 3, titulo: "O que entregar",
+  { b: 8, min: 3, titulo: "O que entregar",
     html: `
       <h2 class="s-title" style="max-width:none">Cinco peças, cinco perguntas.</h2>
       <div class="s-body"><div class="entregas">
@@ -476,7 +675,7 @@ app.post("/fechamentos", (req, res) =&gt; {
       { pergunta: "Por que o mapa vale tanto?", resposta: "Quem sabe o caminho acha o erro." }
     ] },
 
-  { b: 6, min: 3, titulo: "Entrega e defesa",
+  { b: 8, min: 3, titulo: "Entrega e defesa",
     html: `
       <h2 class="s-title">Mesma entrega. Defesa nova.</h2>
       <div class="s-body">
@@ -512,7 +711,7 @@ app.post("/fechamentos", (req, res) =&gt; {
 Aula.definir({
   numero: 3,
   titulo: "Como um sistema funciona",
-  subtitulo: "Rascunho: dois relatos de bug e Desafio 03",
+  subtitulo: "Rascunho v2: quatro relatos de bug e Desafio 03",
   fim: "Fim da aula. Siga o dado!",
   blocos: BLOCOS,
   slides: SLIDES
