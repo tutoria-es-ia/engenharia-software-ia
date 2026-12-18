@@ -512,7 +512,7 @@ app.post("/fechamentos", (req, res) =&gt; {
           <i class="seta-h" data-step="2"></i>
           <div class="no L-2" data-step="2"><span class="onde">longe, na empresa</span><h4>Servidor</h4><p>Pede ao banco a soma da semana e monta a mensagem.</p></div>
           <i class="seta-h" data-step="3"></i>
-          <div class="no fora" data-step="3"><span class="onde">outra empresa</span><h4>API de mensagens</h4><code>POST /v1/mensagens</code><p>com a chave de acesso</p></div>
+          <div class="no fora" data-step="3"><span class="onde">fora do seu sistema</span><h4>API de mensagens</h4><p>De outra empresa, como o WhatsApp. Ela entrega.</p><code>POST /v1/mensagens</code></div>
           <i class="seta-h" data-step="4"></i>
           <div class="no L-1" data-step="4"><span class="onde">no bolso da Márcia</span><h4>Celular</h4><p>A mensagem com o total por loja.</p></div>
           <div class="banco-sql L-3" data-step="2">
@@ -523,7 +523,7 @@ WHERE data BETWEEN '2027-03-08' AND '2027-03-14'
 GROUP BY loja;</pre>
           </div>
         </div>
-        <div class="callout info" data-step="5"><b>Nem todo caminho começa num clique.</b> E aqui o seu servidor é o cliente: quem responde é a API de outra empresa.</div>
+        <div class="callout info" data-step="5"><b>Nem todo caminho começa num clique.</b> E aqui o seu servidor é cliente de outra empresa.</div>
       </div>`,
     roteiro: [
       "Problema 4: o resumo não chegou",
@@ -536,6 +536,8 @@ GROUP BY loja;</pre>
       "SQL: pedir dados ao banco",
       { pergunta: "Por que somar no banco?", resposta: "Volta uma linha por loja, não todos os fechamentos." },
       { mostrar: "API de mensagens" },
+      "Servidor não manda WhatsApp sozinho",
+      { pergunta: "Quem entrega a mensagem?", resposta: "Um serviço de outra empresa, como o WhatsApp." },
       "Agora o servidor é cliente",
       "Leva a chave de acesso",
       { mostrar: "Celular da Márcia" },
@@ -553,7 +555,7 @@ GROUP BY loja;</pre>
         </div>
         <div class="achados" data-step="4">
           <p><b>401: não autorizado.</b> A chave de acesso, o <b>token</b>, tem validade. Venceu.</p>
-          <p><b>O não veio de fora.</b> Ninguém mexeu no código; quem recusou foi a outra empresa.</p>
+          <p><b>O não veio de fora.</b> Ninguém mexeu no código; quem recusou foi a API de fora.</p>
           <p><b>Falhou em silêncio.</b> Como a tela que engoliu o <code>400</code>: ninguém foi avisado.</p>
         </div>
         <div class="callout" data-step="5"><b>Sem tela, o log é a sua aba Rede.</b> E toda falha avisa alguém: “dado que o envio falhou, às 8h05 quem cuida do sistema recebe um alerta”.</div>
