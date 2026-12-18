@@ -52,7 +52,10 @@
   };
 
   /* Botões de "e se mudar?" que destacam células da matriz.
-     lista: [{ t, hit: [células], novo: [células], gone: [colunas], txt }]
+     lista: [{ t, hit: [células], novo: [células], gone: [colunas], txt, rotulos }]
+     rotulos (opcional) troca o texto das etiquetas, que por padrão é
+     { hit: "muda", novo: "novo", sai: "sai" }. Ex.: num diagnóstico,
+     { hit: "procure aqui" }.
      O slide precisa ter mudancas: lista (o motor lê de lá). */
   C.mudancas = (lista, dica = "Escolha uma mudança.") =>
     `<div class="rules" role="group" aria-label="Mudanças">

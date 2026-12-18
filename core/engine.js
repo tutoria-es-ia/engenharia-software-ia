@@ -269,15 +269,17 @@ slideEl.addEventListener("click", (e) => {
   if (!lista) return;
   const m = lista[+b.dataset.mud];
   const gone = m.gone || [];
+  /* rótulos das etiquetas; uma aula pode trocar (ex.: { hit: "procure aqui" }) */
+  const rot = Object.assign({ hit: "muda", novo: "novo", sai: "sai" }, m.rotulos);
   slideEl.querySelectorAll("[data-mud]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
   slideEl.querySelectorAll(".mx-head, [data-cell]").forEach(c => {
     c.classList.remove("hit", "newin", "gone");
     c.querySelector(".tag")?.remove();
     const id = c.dataset.cell, col = c.dataset.col;
     let tag = "";
-    if (gone.includes(col)) { c.classList.add("gone"); if (c.classList.contains("mx-head")) tag = "sai"; }
-    else if (id && m.hit.includes(id)) { c.classList.add("hit"); tag = "muda"; }
-    else if (id && m.novo.includes(id)) { c.classList.add("newin"); tag = "novo"; }
+    if (gone.includes(col)) { c.classList.add("gone"); if (c.classList.contains("mx-head")) tag = rot.sai; }
+    else if (id && (m.hit || []).includes(id)) { c.classList.add("hit"); tag = rot.hit; }
+    else if (id && (m.novo || []).includes(id)) { c.classList.add("newin"); tag = rot.novo; }
     if (tag) c.insertAdjacentHTML("beforeend", `<span class="tag">${tag}</span>`);
   });
   const v = slideEl.querySelector("#verdict");
